@@ -11,6 +11,7 @@ Python client library to interact with various [IBM Cloud Event Notifications AP
 - [Installation](#installation)
 - [Initialize SDK](#initialize-sdk)
 - [Using the SDK](#using-the-sdk)
+- [Domains](#domains)
 - [Set Environment](#set-environment)
 - [Questions](#questions)
 - [Issues](#issues)
@@ -825,7 +826,7 @@ subscription_create_attributes_model = {
 subscription = event_notifications_service.create_subscription(
     <instance-id>,	# Event notifications service instance GUID
     name,
-    <destination-id>, # Event notifications service instance Destination ID
+    [<destination-id>], # Event notifications service instance Destination ID(s)
     <topic-id> # Event notifications service instance Topic ID
     attributes=subscription_create_attributes_model,
     description=<subscription-description>
@@ -1021,9 +1022,95 @@ update_integration_response = event_notifications_service.replace_integration(
 integration_response = update_integration_response.get_result()
 ```
 
+## Domains
+
+### Create Domain
+
+```py
+
+create_domain_response = self.event_notifications_service.create_domain(
+    instance_id=<instance-id>,
+    domain=<domain-name>,
+    description=<domain-description>
+)
+
+domain_response = create_domain_response.get_result()
+
+```
+
+### List Domains
+
+```py
+
+list_domains_response = self.event_notifications_service.list_domains(
+    instance_id=<instance-id>,
+    limit=<limit>,
+    offset=<offset>,
+    search=<search>
+)
+
+domains_result = list_domains_response.get_result()
+
+```
+
+### Get Domain
+
+```py
+
+get_domain_response = self.event_notifications_service.get_domain(
+    instance_id=<instance-id>,
+    id=<domain-id>
+)
+
+get_domain_result = get_domain_response.get_result()
+
+```
+
+### Update Domain
+
+```py
+
+update_domain_response = self.event_notifications_service.update_domain(
+    instance_id=<instance-id>,
+    id=<domain-id>,
+    description=<domain-description>
+)
+
+update_domain_result = update_domain_response.get_result()
+
+```
+
+### Verify Domain
+
+```py
+
+verify_domain_response = self.event_notifications_service.verify_domain(
+    instance_id=<instance-id>,
+    id=<domain-id>
+)
+
+verify_domain_result = verify_domain_response.get_result()
+
+```
+
+### Delete Domain
+
+```py
+
+delete_domain_response = self.event_notifications_service.delete_domain(
+    instance_id=<instance-id>,
+    id=<domain-id>
+)
+
+print(json.dumps(delete_domain_response, indent=2))
+
+```
+
 ## SMTPConfigurations
 
 ### Create SMTP Configuration
+
+Provide either `domain` or `domain_id` (from the [Domains](#domains) APIs), not both.
 
 ```py
 
@@ -1031,6 +1118,21 @@ create_smtp_config_response = self.event_notifications_service.create_smtp_confi
     instance_id=<instance_id>,
     name=<smtp-config-name>,
     domain=<smtp-domain-name>,
+    description=<smtp-description>
+)
+
+smtp_response = create_smtp_config_response.get_result()
+
+```
+
+### Create SMTP Configuration With Domain ID
+
+```py
+
+create_smtp_config_response = self.event_notifications_service.create_smtp_configuration(
+    instance_id=<instance_id>,
+    name=<smtp-config-name>,
+    domain_id=<domain-id>,
     description=<smtp-description>
 )
 
@@ -1212,6 +1314,8 @@ supported verification types are dkim,spf and en_authorization.
 
 ## Metrics
 
+`destination_id`, `source_id`, `smtp_config_id`, `topic_id`, `template_id`, `domain` and `username` accept a list of values.
+
 ### Get Metrics With Destination Type
 
 ```py
@@ -1221,9 +1325,9 @@ get_metrics_response = self.event_notifications_service.get_metrics(
     destination_type="smtp_custom",
     gte=<gte-timestamp>,
     lte=<lte-timestamp>,
-    destination_id=<destination-id>,
-    subscription_id=subscription_id6,
-    source_id=source_id,
+    destination_id=[<destination-id>],
+    subscription_id=<subscription-id>,
+    source_id=[<source-id>],
     email_to=<email-to>,
     notification_id=<notification-id>,
     subject=<subject>
@@ -1239,14 +1343,58 @@ metric_response = get_metrics_response.get_result()
 
 get_metrics_response = self.event_notifications_service.get_metrics(
     instance_id=<instance-id>,
-    smtp_config_id=<smtp-config-id>,
+    smtp_config_id=[<smtp-config-id>],
     gte=<gte-timestamp>,
     lte=<lte-timestamp>,
-    subscription_id=subscription_id6,
-    source_id=source_id,
+    subscription_id=<subscription-id>,
+    source_id=[<source-id>],
     email_to=<email-to>,
     notification_id=<notification-id>,
     subject=<subject>
+)
+
+metric_response = get_metrics_response.get_result()
+
+```
+
+### Get Metrics With Filters
+
+```py
+
+get_metrics_response = self.event_notifications_service.get_metrics(
+    instance_id=<instance-id>,
+    destination_type="smtp_custom",
+    gte=<gte-timestamp>,
+    lte=<lte-timestamp>,
+    destination_id=[<destination-id>],
+    subscription_id=<subscription-id>,
+    source_id=[<source-id>],
+    topic_id=[<topic-id>],
+    template_id=[<template-id>],
+    domain=[<domain-name>],
+    username=[<smtp-username>],
+    email_to=<email-to>,
+    email_from=<email-from>,
+    notification_id=<notification-id>,
+    subject=<subject>
+)
+
+metric_response = get_metrics_response.get_result()
+
+```
+
+### Get Metrics With SMTP Interface Destination Type
+
+```py
+
+get_metrics_response = self.event_notifications_service.get_metrics(
+    instance_id=<instance-id>,
+    destination_type="smtp_interface",
+    gte=<gte-timestamp>,
+    lte=<lte-timestamp>,
+    smtp_config_id=[<smtp-config-id>],
+    destination_id=[<destination-id>],
+    source_id=[<source-id>]
 )
 
 metric_response = get_metrics_response.get_result()
@@ -1262,9 +1410,9 @@ get_bounce_metrics_response = self.event_notifications_service.get_bounce_metric
     destination_type="smtp_custom",
     gte=<gte-timestamp>,
     lte=<lte-timestamp>,
-    destination_id=<destination-id>,
-    subscription_id=subscription_id6,
-    source_id=source_id,
+    destination_id=[<destination-id>],
+    subscription_id=<subscription-id>,
+    source_id=[<source-id>],
     email_to=<email-to>,
     notification_id=<notification-id>,
     subject=<subject>
@@ -1280,17 +1428,105 @@ bounce_metrics_response = get_bounce_metrics_response.get_result()
 
 get_bounce_metrics_response = self.event_notifications_service.get_bounce_metrics(
     instance_id=<instance-id>,
-    smtp_config_id=<smtp-config-id>,
+    smtp_config_id=[<smtp-config-id>],
     gte=<gte-timestamp>,
     lte=<lte-timestamp>,
-    subscription_id=subscription_id6,
-    source_id=source_id,
+    subscription_id=<subscription-id>,
+    source_id=[<source-id>],
     email_to=<email-to>,
     notification_id=<notification-id>,
     subject=<subject>
 )
 
 bounce_metrics_response = get_bounce_metrics_response.get_result()
+
+```
+
+### Get Bounce Metrics With SMTP Interface Destination Type
+
+```py
+
+get_bounce_metrics_response = self.event_notifications_service.get_bounce_metrics(
+    instance_id=<instance-id>,
+    destination_type="smtp_interface",
+    gte=<gte-timestamp>,
+    lte=<lte-timestamp>,
+    smtp_config_id=[<smtp-config-id>],
+    destination_id=[<destination-id>],
+    source_id=[<source-id>]
+)
+
+bounce_metrics_response = get_bounce_metrics_response.get_result()
+
+```
+
+### Get Metrics Reports With Destination Type
+
+Deliverability report with one record per notification and recipient, sorted by timestamp descending.
+
+```py
+
+get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+    instance_id=<instance-id>,
+    destination_type="smtp_custom",
+    gte=<gte-timestamp>,
+    lte=<lte-timestamp>,
+    destination_id=[<destination-id>],
+    subscription_id=<subscription-id>,
+    source_id=[<source-id>],
+    topic_id=[<topic-id>],
+    template_id=[<template-id>],
+    domain=[<domain-name>],
+    username=[<smtp-username>],
+    email_to=<email-to>,
+    email_from=<email-from>,
+    notification_id=<notification-id>,
+    subject=<subject>,
+    status=<status>,
+    limit=<limit>,
+    offset=<offset>
+)
+
+metric_reports_response = get_metrics_reports_response.get_result()
+
+```
+
+### Get Metrics Reports With SMTP Config ID
+
+```py
+
+get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+    instance_id=<instance-id>,
+    gte=<gte-timestamp>,
+    lte=<lte-timestamp>,
+    smtp_config_id=[<smtp-config-id>],
+    subscription_id=<subscription-id>,
+    source_id=[<source-id>],
+    email_to=<email-to>,
+    email_from=<email-from>,
+    notification_id=<notification-id>,
+    subject=<subject>
+)
+
+metric_reports_response = get_metrics_reports_response.get_result()
+
+```
+
+### Get Metrics Reports With SMTP Interface Destination Type
+
+```py
+
+get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+    instance_id=<instance-id>,
+    destination_type="smtp_interface",
+    gte=<gte-timestamp>,
+    lte=<lte-timestamp>,
+    smtp_config_id=[<smtp-config-id>],
+    destination_id=[<destination-id>],
+    source_id=[<source-id>]
+)
+
+metric_reports_response = get_metrics_reports_response.get_result()
 
 ```
 

@@ -31,7 +31,7 @@ import json
 from ibm_cloud_sdk_core import BaseService, DetailedResponse, get_query_param
 from ibm_cloud_sdk_core.authenticators.authenticator import Authenticator
 from ibm_cloud_sdk_core.get_authenticator import get_authenticator_from_environment
-from ibm_cloud_sdk_core.utils import convert_model, datetime_to_string, string_to_datetime
+from ibm_cloud_sdk_core.utils import convert_list, convert_model, datetime_to_string, string_to_datetime
 
 from .common import get_sdk_headers
 
@@ -83,14 +83,19 @@ class EventNotificationsV1(BaseService):
         gte: str,
         lte: str,
         *,
-        smtp_config_id: str = None,
+        smtp_config_id: List[str] = None,
         destination_type: str = None,
-        destination_id: str = None,
+        destination_id: List[str] = None,
         subscription_id: str = None,
-        source_id: str = None,
+        source_id: List[str] = None,
         email_to: str = None,
         notification_id: str = None,
         subject: str = None,
+        email_from: str = None,
+        username: List[str] = None,
+        domain: List[str] = None,
+        topic_id: List[str] = None,
+        template_id: List[str] = None,
         **kwargs,
     ) -> DetailedResponse:
         """
@@ -102,17 +107,28 @@ class EventNotificationsV1(BaseService):
                instance.
         :param str gte: GTE (greater than equal), start timestamp in UTC.
         :param str lte: LTE (less than equal), end timestamp in UTC.
-        :param str smtp_config_id: (optional) SMTP configuration ID. Required when
-               querying metrics for SMTP interface destinations.
+        :param List[str] smtp_config_id: (optional) SMTP configuration ID. Multiple
+               values allowed. Not allowed together with destination_type=smtp_custom.
         :param str destination_type: (optional) Destination type for which metrics
-               are requested. Supported value: smtp_custom. Required when querying metrics
-               for custom email destinations.
-        :param str destination_id: (optional) Unique identifier for Destination.
+               are requested. Supported values: smtp_custom, smtp_interface. Required when
+               querying metrics for custom email destinations.
+        :param List[str] destination_id: (optional) Unique identifiers for
+               Destinations (UUID v4 each). Multiple values allowed.
         :param str subscription_id: (optional) Unique identifier for Subscription.
-        :param str source_id: (optional) Unique identifier for Source.
+        :param List[str] source_id: (optional) Unique identifiers for Sources.
+               Multiple values allowed.
         :param str email_to: (optional) Receiver email id.
         :param str notification_id: (optional) Notification Id.
         :param str subject: (optional) Email subject.
+        :param str email_from: (optional) Sender email address.
+        :param List[str] username: (optional) SMTP usernames. Multiple values
+               allowed.
+        :param List[str] domain: (optional) Sending domains. Multiple values
+               allowed.
+        :param List[str] topic_id: (optional) Unique identifiers for Topics (UUID
+               v4 each). Multiple values allowed.
+        :param List[str] template_id: (optional) Unique identifiers for Templates
+               (UUID v4 each). Multiple values allowed.
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `Metrics` object
@@ -135,14 +151,19 @@ class EventNotificationsV1(BaseService):
         params = {
             'gte': gte,
             'lte': lte,
-            'smtp_config_id': smtp_config_id,
+            'smtp_config_id': convert_list(smtp_config_id),
             'destination_type': destination_type,
-            'destination_id': destination_id,
+            'destination_id': convert_list(destination_id),
             'subscription_id': subscription_id,
-            'source_id': source_id,
+            'source_id': convert_list(source_id),
             'email_to': email_to,
             'notification_id': notification_id,
             'subject': subject,
+            'email_from': email_from,
+            'username': convert_list(username),
+            'domain': convert_list(domain),
+            'topic_id': convert_list(topic_id),
+            'template_id': convert_list(template_id),
         }
 
         if 'headers' in kwargs:
@@ -170,11 +191,11 @@ class EventNotificationsV1(BaseService):
         gte: str,
         lte: str,
         *,
-        smtp_config_id: str = None,
+        smtp_config_id: List[str] = None,
         destination_type: str = None,
-        destination_id: str = None,
+        destination_id: List[str] = None,
         subscription_id: str = None,
-        source_id: str = None,
+        source_id: List[str] = None,
         email_to: str = None,
         notification_id: str = None,
         subject: str = None,
@@ -191,14 +212,16 @@ class EventNotificationsV1(BaseService):
                instance.
         :param str gte: GTE (greater than equal), start timestamp in UTC.
         :param str lte: LTE (less than equal), end timestamp in UTC.
-        :param str smtp_config_id: (optional) SMTP configuration ID. Required when
-               querying metrics for SMTP interface destinations.
+        :param List[str] smtp_config_id: (optional) SMTP configuration ID. Multiple
+               values allowed. Not allowed together with destination_type=smtp_custom.
         :param str destination_type: (optional) Destination type for which metrics
-               are requested. Supported value: smtp_custom. Required when querying metrics
-               for custom email destinations.
-        :param str destination_id: (optional) Unique identifier for Destination.
+               are requested. Supported values: smtp_custom, smtp_interface. Required when
+               querying metrics for custom email destinations.
+        :param List[str] destination_id: (optional) Unique identifiers for
+               Destinations (UUID v4 each). Multiple values allowed.
         :param str subscription_id: (optional) Unique identifier for Subscription.
-        :param str source_id: (optional) Unique identifier for Source.
+        :param List[str] source_id: (optional) Unique identifiers for Sources.
+               Multiple values allowed.
         :param str email_to: (optional) Receiver email id.
         :param str notification_id: (optional) Notification Id.
         :param str subject: (optional) Email subject.
@@ -226,11 +249,11 @@ class EventNotificationsV1(BaseService):
         params = {
             'gte': gte,
             'lte': lte,
-            'smtp_config_id': smtp_config_id,
+            'smtp_config_id': convert_list(smtp_config_id),
             'destination_type': destination_type,
-            'destination_id': destination_id,
+            'destination_id': convert_list(destination_id),
             'subscription_id': subscription_id,
-            'source_id': source_id,
+            'source_id': convert_list(source_id),
             'email_to': email_to,
             'notification_id': notification_id,
             'subject': subject,
@@ -247,6 +270,125 @@ class EventNotificationsV1(BaseService):
         path_param_values = self.encode_path_vars(instance_id)
         path_param_dict = dict(zip(path_param_keys, path_param_values))
         url = '/v1/instances/{instance_id}/metrics/bounce'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='GET',
+            url=url,
+            headers=headers,
+            params=params,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def get_metrics_reports(
+        self,
+        instance_id: str,
+        gte: str,
+        lte: str,
+        *,
+        destination_type: str = None,
+        destination_id: List[str] = None,
+        subscription_id: str = None,
+        notification_id: str = None,
+        source_id: List[str] = None,
+        topic_id: List[str] = None,
+        template_id: List[str] = None,
+        smtp_config_id: List[str] = None,
+        domain: List[str] = None,
+        username: List[str] = None,
+        email_to: str = None,
+        email_from: str = None,
+        subject: str = None,
+        status: str = None,
+        limit: int = None,
+        offset: int = None,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Get deliverability report.
+
+        Deliverability report with one record per notification and recipient, sorted by
+        timestamp descending.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str gte: GTE (greater than equal), start timestamp in UTC.
+        :param str lte: LTE (less than equal), end timestamp in UTC.
+        :param str destination_type: (optional) Destination type for which metrics
+               are requested. Supported values: smtp_custom, smtp_interface. Required when
+               querying metrics for custom email destinations.
+        :param List[str] destination_id: (optional) Unique identifiers for
+               Destinations (UUID v4 each). Multiple values allowed.
+        :param str subscription_id: (optional) Unique identifier for Subscription.
+        :param str notification_id: (optional) Notification Id.
+        :param List[str] source_id: (optional) Unique identifiers for Sources.
+               Multiple values allowed.
+        :param List[str] topic_id: (optional) Unique identifiers for Topics (UUID
+               v4 each). Multiple values allowed.
+        :param List[str] template_id: (optional) Unique identifiers for Templates
+               (UUID v4 each). Multiple values allowed.
+        :param List[str] smtp_config_id: (optional) SMTP configuration ID. Multiple
+               values allowed. Not allowed together with destination_type=smtp_custom.
+        :param List[str] domain: (optional) Sending domains. Multiple values
+               allowed.
+        :param List[str] username: (optional) SMTP usernames. Multiple values
+               allowed.
+        :param str email_to: (optional) Receiver email id.
+        :param str email_from: (optional) Sender email address.
+        :param str subject: (optional) Email subject.
+        :param str status: (optional) Filter by delivery status. If omitted, all
+               statuses are returned.
+        :param int limit: (optional) Page limit for paginated results.
+        :param int offset: (optional) offset for paginated results.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `MetricsReports` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if not gte:
+            raise ValueError('gte must be provided')
+        if not lte:
+            raise ValueError('lte must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='get_metrics_reports',
+        )
+        headers.update(sdk_headers)
+
+        params = {
+            'gte': gte,
+            'lte': lte,
+            'destination_type': destination_type,
+            'destination_id': convert_list(destination_id),
+            'subscription_id': subscription_id,
+            'notification_id': notification_id,
+            'source_id': convert_list(source_id),
+            'topic_id': convert_list(topic_id),
+            'template_id': convert_list(template_id),
+            'smtp_config_id': convert_list(smtp_config_id),
+            'domain': convert_list(domain),
+            'username': convert_list(username),
+            'email_to': email_to,
+            'email_from': email_from,
+            'subject': subject,
+            'status': status,
+            'limit': limit,
+            'offset': offset,
+        }
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id']
+        path_param_values = self.encode_path_vars(instance_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/metrics/reports'.format(**path_param_dict)
         request = self.prepare_request(
             method='GET',
             url=url,
@@ -2733,9 +2875,10 @@ class EventNotificationsV1(BaseService):
         self,
         instance_id: str,
         name: str,
-        domain: str,
         *,
         description: str = None,
+        domain: str = None,
+        domain_id: str = None,
         **kwargs,
     ) -> DetailedResponse:
         """
@@ -2746,8 +2889,11 @@ class EventNotificationsV1(BaseService):
         :param str instance_id: Unique identifier for IBM Cloud Event Notifications
                instance.
         :param str name: The name of SMTP configuration.
-        :param str domain: Domain Name.
         :param str description: (optional) The description of SMTP configuration.
+        :param str domain: (optional) Domain name. Either domain or domain_id must
+               be provided; do not pass both.
+        :param str domain_id: (optional) Domain ID from the Domains API. Either
+               domain or domain_id must be provided; do not pass both.
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `SMTPCreateResponse` object
@@ -2757,8 +2903,6 @@ class EventNotificationsV1(BaseService):
             raise ValueError('instance_id must be provided')
         if name is None:
             raise ValueError('name must be provided')
-        if domain is None:
-            raise ValueError('domain must be provided')
         headers = {}
         sdk_headers = get_sdk_headers(
             service_name=self.DEFAULT_SERVICE_NAME,
@@ -2769,8 +2913,9 @@ class EventNotificationsV1(BaseService):
 
         data = {
             'name': name,
-            'domain': domain,
             'description': description,
+            'domain': domain,
+            'domain_id': domain_id,
         }
         data = {k: v for (k, v) in data.items() if v is not None}
         data = json.dumps(data)
@@ -3473,6 +3618,337 @@ class EventNotificationsV1(BaseService):
         response = self.send(request, **kwargs)
         return response
 
+    #########################
+    # Domains
+    #########################
+
+    def create_domain(
+        self,
+        instance_id: str,
+        domain: str,
+        *,
+        description: str = None,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Create a new Domain.
+
+        Create a new domain.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str domain: Name of the Domain.
+        :param str description: (optional) Description of the source.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `DomainResponse` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if domain is None:
+            raise ValueError('domain must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='create_domain',
+        )
+        headers.update(sdk_headers)
+
+        data = {
+            'domain': domain,
+            'description': description,
+        }
+        data = {k: v for (k, v) in data.items() if v is not None}
+        data = json.dumps(data)
+        headers['content-type'] = 'application/json'
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id']
+        path_param_values = self.encode_path_vars(instance_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/domains'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='POST',
+            url=url,
+            headers=headers,
+            data=data,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def list_domains(
+        self,
+        instance_id: str,
+        *,
+        limit: int = None,
+        offset: int = None,
+        search: str = None,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        List all Domains.
+
+        List all Domains. The sandbox domain is not included in the list.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param int limit: (optional) Page limit for paginated results.
+        :param int offset: (optional) offset for paginated results.
+        :param str search: (optional) Search string for filtering results.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `DomainsList` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='list_domains',
+        )
+        headers.update(sdk_headers)
+
+        params = {
+            'limit': limit,
+            'offset': offset,
+            'search': search,
+        }
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id']
+        path_param_values = self.encode_path_vars(instance_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/domains'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='GET',
+            url=url,
+            headers=headers,
+            params=params,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def get_domain(
+        self,
+        instance_id: str,
+        id: str,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Get a Domain.
+
+        Get a Domain.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str id: Unique identifier for Domain.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `DomainResponse` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if not id:
+            raise ValueError('id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='get_domain',
+        )
+        headers.update(sdk_headers)
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id', 'id']
+        path_param_values = self.encode_path_vars(instance_id, id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/domains/{id}'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='GET',
+            url=url,
+            headers=headers,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def delete_domain(
+        self,
+        instance_id: str,
+        id: str,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Delete a Domain.
+
+        Delete a Domain.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str id: Unique identifier for Domain.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if not id:
+            raise ValueError('id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='delete_domain',
+        )
+        headers.update(sdk_headers)
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+
+        path_param_keys = ['instance_id', 'id']
+        path_param_values = self.encode_path_vars(instance_id, id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/domains/{id}'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='DELETE',
+            url=url,
+            headers=headers,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def update_domain(
+        self,
+        instance_id: str,
+        id: str,
+        description: str,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Update details of a Domain.
+
+        Update details of a Domain.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str id: Unique identifier for Domain.
+        :param str description: Description of the Domain.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `DomainResponse` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if not id:
+            raise ValueError('id must be provided')
+        if description is None:
+            raise ValueError('description must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='update_domain',
+        )
+        headers.update(sdk_headers)
+
+        data = {
+            'description': description,
+        }
+        data = {k: v for (k, v) in data.items() if v is not None}
+        data = json.dumps(data)
+        headers['content-type'] = 'application/json'
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id', 'id']
+        path_param_values = self.encode_path_vars(instance_id, id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/domains/{id}'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='PATCH',
+            url=url,
+            headers=headers,
+            data=data,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def verify_domain(
+        self,
+        instance_id: str,
+        id: str,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Verify a Domain.
+
+        Verify SPF, DKIM and EN authorization for a domain.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str id: Unique identifier for Domain.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `DomainVerificationResponse` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if not id:
+            raise ValueError('id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='verify_domain',
+        )
+        headers.update(sdk_headers)
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id', 'id']
+        path_param_values = self.encode_path_vars(instance_id, id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/domains/{id}/verify'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='PATCH',
+            url=url,
+            headers=headers,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
 
 class GetMetricsEnums:
     """
@@ -3481,11 +3957,12 @@ class GetMetricsEnums:
 
     class DestinationType(str, Enum):
         """
-        Destination type for which metrics are requested. Supported value: smtp_custom.
-        Required when querying metrics for custom email destinations.
+        Destination type for which metrics are requested. Supported values: smtp_custom,
+        smtp_interface. Required when querying metrics for custom email destinations.
         """
 
         SMTP_CUSTOM = 'smtp_custom'
+        SMTP_INTERFACE = 'smtp_interface'
 
 
 class GetBounceMetricsEnums:
@@ -3495,11 +3972,39 @@ class GetBounceMetricsEnums:
 
     class DestinationType(str, Enum):
         """
-        Destination type for which metrics are requested. Supported value: smtp_custom.
-        Required when querying metrics for custom email destinations.
+        Destination type for which metrics are requested. Supported values: smtp_custom,
+        smtp_interface. Required when querying metrics for custom email destinations.
         """
 
         SMTP_CUSTOM = 'smtp_custom'
+        SMTP_INTERFACE = 'smtp_interface'
+
+
+class GetMetricsReportsEnums:
+    """
+    Enums for get_metrics_reports parameters.
+    """
+
+    class DestinationType(str, Enum):
+        """
+        Destination type for which metrics are requested. Supported values: smtp_custom,
+        smtp_interface. Required when querying metrics for custom email destinations.
+        """
+
+        SMTP_CUSTOM = 'smtp_custom'
+        SMTP_INTERFACE = 'smtp_interface'
+
+    class Status(str, Enum):
+        """
+        Filter by delivery status. If omitted, all statuses are returned.
+        """
+
+        SUBMITTED = 'submitted'
+        SUCCESS = 'success'
+        OPENED = 'opened'
+        BOUNCED = 'bounced'
+        DEFERRED = 'deferred'
+        CLICKED = 'clicked'
 
 
 class CreateDestinationEnums:
@@ -4027,6 +4532,7 @@ class Destination:
           in Cloud Object Storage bucket.
     :attr DestinationConfig config: (optional) Payload describing a destination
           configuration.
+    :attr datetime created_at: (optional) Created time.
     :attr datetime updated_at: Last updated time.
     :attr int subscription_count: Number of subscriptions.
     :attr List[str] subscription_names: List of subscriptions.
@@ -4044,6 +4550,7 @@ class Destination:
         *,
         collect_failed_events: bool = None,
         config: 'DestinationConfig' = None,
+        created_at: datetime = None,
     ) -> None:
         """
         Initialize a Destination object.
@@ -4060,6 +4567,7 @@ class Destination:
                event in Cloud Object Storage bucket.
         :param DestinationConfig config: (optional) Payload describing a
                destination configuration.
+        :param datetime created_at: (optional) Created time.
         """
         self.id = id
         self.name = name
@@ -4067,6 +4575,7 @@ class Destination:
         self.type = type
         self.collect_failed_events = collect_failed_events
         self.config = config
+        self.created_at = created_at
         self.updated_at = updated_at
         self.subscription_count = subscription_count
         self.subscription_names = subscription_names
@@ -4095,6 +4604,8 @@ class Destination:
             args['collect_failed_events'] = _dict.get('collect_failed_events')
         if 'config' in _dict:
             args['config'] = DestinationConfig.from_dict(_dict.get('config'))
+        if 'created_at' in _dict:
+            args['created_at'] = string_to_datetime(_dict.get('created_at'))
         if 'updated_at' in _dict:
             args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
         else:
@@ -4132,6 +4643,8 @@ class Destination:
                 _dict['config'] = self.config
             else:
                 _dict['config'] = self.config.to_dict()
+        if hasattr(self, 'created_at') and self.created_at is not None:
+            _dict['created_at'] = datetime_to_string(self.created_at)
         if hasattr(self, 'updated_at') and self.updated_at is not None:
             _dict['updated_at'] = datetime_to_string(self.updated_at)
         if hasattr(self, 'subscription_count') and self.subscription_count is not None:
@@ -4581,7 +5094,10 @@ class DestinationResponse:
     :attr bool collect_failed_events: (optional) Whether to collect the failed event
           in Cloud Object Storage bucket.
     :attr DestinationConfig config: Payload describing a destination configuration.
-    :attr datetime created_at: Last updated time.
+    :attr datetime created_at: Created time.
+    :attr datetime updated_at: (optional) Last updated time.
+    :attr int subscription_count: (optional) Number of subscriptions.
+    :attr List[str] subscription_names: (optional) List of subscriptions.
     """
 
     def __init__(
@@ -4594,6 +5110,9 @@ class DestinationResponse:
         created_at: datetime,
         *,
         collect_failed_events: bool = None,
+        updated_at: datetime = None,
+        subscription_count: int = None,
+        subscription_names: List[str] = None,
     ) -> None:
         """
         Initialize a DestinationResponse object.
@@ -4604,9 +5123,12 @@ class DestinationResponse:
         :param str type: Destination type.
         :param DestinationConfig config: Payload describing a destination
                configuration.
-        :param datetime created_at: Last updated time.
+        :param datetime created_at: Created time.
         :param bool collect_failed_events: (optional) Whether to collect the failed
                event in Cloud Object Storage bucket.
+        :param datetime updated_at: (optional) Last updated time.
+        :param int subscription_count: (optional) Number of subscriptions.
+        :param List[str] subscription_names: (optional) List of subscriptions.
         """
         self.id = id
         self.name = name
@@ -4615,6 +5137,9 @@ class DestinationResponse:
         self.collect_failed_events = collect_failed_events
         self.config = config
         self.created_at = created_at
+        self.updated_at = updated_at
+        self.subscription_count = subscription_count
+        self.subscription_names = subscription_names
 
     @classmethod
     def from_dict(cls, _dict: Dict) -> 'DestinationResponse':
@@ -4646,6 +5171,12 @@ class DestinationResponse:
             args['created_at'] = string_to_datetime(_dict.get('created_at'))
         else:
             raise ValueError('Required property \'created_at\' not present in DestinationResponse JSON')
+        if 'updated_at' in _dict:
+            args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
+        if 'subscription_count' in _dict:
+            args['subscription_count'] = _dict.get('subscription_count')
+        if 'subscription_names' in _dict:
+            args['subscription_names'] = _dict.get('subscription_names')
         return cls(**args)
 
     @classmethod
@@ -4673,6 +5204,12 @@ class DestinationResponse:
                 _dict['config'] = self.config.to_dict()
         if hasattr(self, 'created_at') and self.created_at is not None:
             _dict['created_at'] = datetime_to_string(self.created_at)
+        if hasattr(self, 'updated_at') and self.updated_at is not None:
+            _dict['updated_at'] = datetime_to_string(self.updated_at)
+        if hasattr(self, 'subscription_count') and self.subscription_count is not None:
+            _dict['subscription_count'] = self.subscription_count
+        if hasattr(self, 'subscription_names') and self.subscription_names is not None:
+            _dict['subscription_names'] = self.subscription_names
         return _dict
 
     def _to_dict(self):
@@ -4813,6 +5350,543 @@ class DestinationTagsSubscriptionResponse:
         return self.__dict__ == other.__dict__
 
     def __ne__(self, other: 'DestinationTagsSubscriptionResponse') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class DomainConfig:
+    """
+    DNS TXT record configuration for domain verification.
+
+    :attr str txt_name: TXT record name.
+    :attr str txt_value: TXT record value.
+    """
+
+    def __init__(
+        self,
+        txt_name: str,
+        txt_value: str,
+    ) -> None:
+        """
+        Initialize a DomainConfig object.
+
+        :param str txt_name: TXT record name.
+        :param str txt_value: TXT record value.
+        """
+        self.txt_name = txt_name
+        self.txt_value = txt_value
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'DomainConfig':
+        """Initialize a DomainConfig object from a json dictionary."""
+        args = {}
+        if 'txt_name' in _dict:
+            args['txt_name'] = _dict.get('txt_name')
+        else:
+            raise ValueError('Required property \'txt_name\' not present in DomainConfig JSON')
+        if 'txt_value' in _dict:
+            args['txt_value'] = _dict.get('txt_value')
+        else:
+            raise ValueError('Required property \'txt_value\' not present in DomainConfig JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a DomainConfig object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'txt_name') and self.txt_name is not None:
+            _dict['txt_name'] = self.txt_name
+        if hasattr(self, 'txt_value') and self.txt_value is not None:
+            _dict['txt_value'] = self.txt_value
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this DomainConfig object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'DomainConfig') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'DomainConfig') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class DomainListItem:
+    """
+    Domain summary object returned in the list of domains.
+
+    :attr str id: Autogenerated Domain ID.
+    :attr str domain: Name of the Domain.
+    :attr str description: (optional) Description of the Domain.
+    :attr str dkim_verification: DKIM verification status.
+    :attr str spf_verification: SPF verification status.
+    :attr bool en_auth_verification: Whether the Event Notifications authentication
+          verification is complete.
+    :attr datetime created_at: Created time.
+    :attr datetime updated_at: Last updated time.
+    """
+
+    def __init__(
+        self,
+        id: str,
+        domain: str,
+        dkim_verification: str,
+        spf_verification: str,
+        en_auth_verification: bool,
+        created_at: datetime,
+        updated_at: datetime,
+        *,
+        description: str = None,
+    ) -> None:
+        """
+        Initialize a DomainListItem object.
+
+        :param str id: Autogenerated Domain ID.
+        :param str domain: Name of the Domain.
+        :param str dkim_verification: DKIM verification status.
+        :param str spf_verification: SPF verification status.
+        :param bool en_auth_verification: Whether the Event Notifications
+               authentication verification is complete.
+        :param datetime created_at: Created time.
+        :param datetime updated_at: Last updated time.
+        :param str description: (optional) Description of the Domain.
+        """
+        self.id = id
+        self.domain = domain
+        self.description = description
+        self.dkim_verification = dkim_verification
+        self.spf_verification = spf_verification
+        self.en_auth_verification = en_auth_verification
+        self.created_at = created_at
+        self.updated_at = updated_at
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'DomainListItem':
+        """Initialize a DomainListItem object from a json dictionary."""
+        args = {}
+        if 'id' in _dict:
+            args['id'] = _dict.get('id')
+        else:
+            raise ValueError('Required property \'id\' not present in DomainListItem JSON')
+        if 'domain' in _dict:
+            args['domain'] = _dict.get('domain')
+        else:
+            raise ValueError('Required property \'domain\' not present in DomainListItem JSON')
+        if 'description' in _dict:
+            args['description'] = _dict.get('description')
+        if 'dkim_verification' in _dict:
+            args['dkim_verification'] = _dict.get('dkim_verification')
+        else:
+            raise ValueError('Required property \'dkim_verification\' not present in DomainListItem JSON')
+        if 'spf_verification' in _dict:
+            args['spf_verification'] = _dict.get('spf_verification')
+        else:
+            raise ValueError('Required property \'spf_verification\' not present in DomainListItem JSON')
+        if 'en_auth_verification' in _dict:
+            args['en_auth_verification'] = _dict.get('en_auth_verification')
+        else:
+            raise ValueError('Required property \'en_auth_verification\' not present in DomainListItem JSON')
+        if 'created_at' in _dict:
+            args['created_at'] = string_to_datetime(_dict.get('created_at'))
+        else:
+            raise ValueError('Required property \'created_at\' not present in DomainListItem JSON')
+        if 'updated_at' in _dict:
+            args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
+        else:
+            raise ValueError('Required property \'updated_at\' not present in DomainListItem JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a DomainListItem object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'id') and self.id is not None:
+            _dict['id'] = self.id
+        if hasattr(self, 'domain') and self.domain is not None:
+            _dict['domain'] = self.domain
+        if hasattr(self, 'description') and self.description is not None:
+            _dict['description'] = self.description
+        if hasattr(self, 'dkim_verification') and self.dkim_verification is not None:
+            _dict['dkim_verification'] = self.dkim_verification
+        if hasattr(self, 'spf_verification') and self.spf_verification is not None:
+            _dict['spf_verification'] = self.spf_verification
+        if hasattr(self, 'en_auth_verification') and self.en_auth_verification is not None:
+            _dict['en_auth_verification'] = self.en_auth_verification
+        if hasattr(self, 'created_at') and self.created_at is not None:
+            _dict['created_at'] = datetime_to_string(self.created_at)
+        if hasattr(self, 'updated_at') and self.updated_at is not None:
+            _dict['updated_at'] = datetime_to_string(self.updated_at)
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this DomainListItem object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'DomainListItem') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'DomainListItem') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class DomainResponse:
+    """
+    Domain object.
+
+    :attr str id: Autogenerated Domain ID.
+    :attr str domain: Name of the Domain.
+    :attr str description: (optional) Description of the Domain.
+    :attr DomainConfig dkim_config: DNS TXT record configuration for domain
+          verification.
+    :attr str dkim_verification: DKIM verification status.
+    :attr DomainConfig spf_config: DNS TXT record configuration for domain
+          verification.
+    :attr str spf_verification: SPF verification status.
+    :attr bool en_auth_verification: Whether the Event Notifications authentication
+          verification is complete.
+    :attr datetime created_at: Created time.
+    :attr datetime updated_at: (optional) Last updated time. Returned when fetching
+          or updating a domain.
+    """
+
+    def __init__(
+        self,
+        id: str,
+        domain: str,
+        dkim_config: 'DomainConfig',
+        dkim_verification: str,
+        spf_config: 'DomainConfig',
+        spf_verification: str,
+        en_auth_verification: bool,
+        created_at: datetime,
+        *,
+        description: str = None,
+        updated_at: datetime = None,
+    ) -> None:
+        """
+        Initialize a DomainResponse object.
+
+        :param str id: Autogenerated Domain ID.
+        :param str domain: Name of the Domain.
+        :param DomainConfig dkim_config: DNS TXT record configuration for domain
+               verification.
+        :param str dkim_verification: DKIM verification status.
+        :param DomainConfig spf_config: DNS TXT record configuration for domain
+               verification.
+        :param str spf_verification: SPF verification status.
+        :param bool en_auth_verification: Whether the Event Notifications
+               authentication verification is complete.
+        :param datetime created_at: Created time.
+        :param str description: (optional) Description of the Domain.
+        :param datetime updated_at: (optional) Last updated time. Returned when
+               fetching or updating a domain.
+        """
+        self.id = id
+        self.domain = domain
+        self.description = description
+        self.dkim_config = dkim_config
+        self.dkim_verification = dkim_verification
+        self.spf_config = spf_config
+        self.spf_verification = spf_verification
+        self.en_auth_verification = en_auth_verification
+        self.created_at = created_at
+        self.updated_at = updated_at
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'DomainResponse':
+        """Initialize a DomainResponse object from a json dictionary."""
+        args = {}
+        if 'id' in _dict:
+            args['id'] = _dict.get('id')
+        else:
+            raise ValueError('Required property \'id\' not present in DomainResponse JSON')
+        if 'domain' in _dict:
+            args['domain'] = _dict.get('domain')
+        else:
+            raise ValueError('Required property \'domain\' not present in DomainResponse JSON')
+        if 'description' in _dict:
+            args['description'] = _dict.get('description')
+        if 'dkim_config' in _dict:
+            args['dkim_config'] = DomainConfig.from_dict(_dict.get('dkim_config'))
+        else:
+            raise ValueError('Required property \'dkim_config\' not present in DomainResponse JSON')
+        if 'dkim_verification' in _dict:
+            args['dkim_verification'] = _dict.get('dkim_verification')
+        else:
+            raise ValueError('Required property \'dkim_verification\' not present in DomainResponse JSON')
+        if 'spf_config' in _dict:
+            args['spf_config'] = DomainConfig.from_dict(_dict.get('spf_config'))
+        else:
+            raise ValueError('Required property \'spf_config\' not present in DomainResponse JSON')
+        if 'spf_verification' in _dict:
+            args['spf_verification'] = _dict.get('spf_verification')
+        else:
+            raise ValueError('Required property \'spf_verification\' not present in DomainResponse JSON')
+        if 'en_auth_verification' in _dict:
+            args['en_auth_verification'] = _dict.get('en_auth_verification')
+        else:
+            raise ValueError('Required property \'en_auth_verification\' not present in DomainResponse JSON')
+        if 'created_at' in _dict:
+            args['created_at'] = string_to_datetime(_dict.get('created_at'))
+        else:
+            raise ValueError('Required property \'created_at\' not present in DomainResponse JSON')
+        if 'updated_at' in _dict:
+            args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a DomainResponse object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'id') and self.id is not None:
+            _dict['id'] = self.id
+        if hasattr(self, 'domain') and self.domain is not None:
+            _dict['domain'] = self.domain
+        if hasattr(self, 'description') and self.description is not None:
+            _dict['description'] = self.description
+        if hasattr(self, 'dkim_config') and self.dkim_config is not None:
+            if isinstance(self.dkim_config, dict):
+                _dict['dkim_config'] = self.dkim_config
+            else:
+                _dict['dkim_config'] = self.dkim_config.to_dict()
+        if hasattr(self, 'dkim_verification') and self.dkim_verification is not None:
+            _dict['dkim_verification'] = self.dkim_verification
+        if hasattr(self, 'spf_config') and self.spf_config is not None:
+            if isinstance(self.spf_config, dict):
+                _dict['spf_config'] = self.spf_config
+            else:
+                _dict['spf_config'] = self.spf_config.to_dict()
+        if hasattr(self, 'spf_verification') and self.spf_verification is not None:
+            _dict['spf_verification'] = self.spf_verification
+        if hasattr(self, 'en_auth_verification') and self.en_auth_verification is not None:
+            _dict['en_auth_verification'] = self.en_auth_verification
+        if hasattr(self, 'created_at') and self.created_at is not None:
+            _dict['created_at'] = datetime_to_string(self.created_at)
+        if hasattr(self, 'updated_at') and self.updated_at is not None:
+            _dict['updated_at'] = datetime_to_string(self.updated_at)
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this DomainResponse object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'DomainResponse') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'DomainResponse') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class DomainVerificationResponse:
+    """
+    Payload describing the domain verification status.
+
+    :attr str dkim_verification: DKIM verification status.
+    :attr str spf_verification: SPF verification status.
+    :attr bool en_auth_verification: Whether the Event Notifications authentication
+          verification is complete.
+    """
+
+    def __init__(
+        self,
+        dkim_verification: str,
+        spf_verification: str,
+        en_auth_verification: bool,
+    ) -> None:
+        """
+        Initialize a DomainVerificationResponse object.
+
+        :param str dkim_verification: DKIM verification status.
+        :param str spf_verification: SPF verification status.
+        :param bool en_auth_verification: Whether the Event Notifications
+               authentication verification is complete.
+        """
+        self.dkim_verification = dkim_verification
+        self.spf_verification = spf_verification
+        self.en_auth_verification = en_auth_verification
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'DomainVerificationResponse':
+        """Initialize a DomainVerificationResponse object from a json dictionary."""
+        args = {}
+        if 'dkim_verification' in _dict:
+            args['dkim_verification'] = _dict.get('dkim_verification')
+        else:
+            raise ValueError('Required property \'dkim_verification\' not present in DomainVerificationResponse JSON')
+        if 'spf_verification' in _dict:
+            args['spf_verification'] = _dict.get('spf_verification')
+        else:
+            raise ValueError('Required property \'spf_verification\' not present in DomainVerificationResponse JSON')
+        if 'en_auth_verification' in _dict:
+            args['en_auth_verification'] = _dict.get('en_auth_verification')
+        else:
+            raise ValueError(
+                'Required property \'en_auth_verification\' not present in DomainVerificationResponse JSON'
+            )
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a DomainVerificationResponse object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'dkim_verification') and self.dkim_verification is not None:
+            _dict['dkim_verification'] = self.dkim_verification
+        if hasattr(self, 'spf_verification') and self.spf_verification is not None:
+            _dict['spf_verification'] = self.spf_verification
+        if hasattr(self, 'en_auth_verification') and self.en_auth_verification is not None:
+            _dict['en_auth_verification'] = self.en_auth_verification
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this DomainVerificationResponse object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'DomainVerificationResponse') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'DomainVerificationResponse') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class DomainsList:
+    """
+    Payload describing a list of domains.
+
+    :attr int total_count: Total number of domains.
+    :attr int offset: Current offset.
+    :attr int limit: Limit to show domains.
+    :attr List[DomainListItem] domains: List of domains.
+    """
+
+    def __init__(
+        self,
+        total_count: int,
+        offset: int,
+        limit: int,
+        domains: List['DomainListItem'],
+    ) -> None:
+        """
+        Initialize a DomainsList object.
+
+        :param int total_count: Total number of domains.
+        :param int offset: Current offset.
+        :param int limit: Limit to show domains.
+        :param List[DomainListItem] domains: List of domains.
+        """
+        self.total_count = total_count
+        self.offset = offset
+        self.limit = limit
+        self.domains = domains
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'DomainsList':
+        """Initialize a DomainsList object from a json dictionary."""
+        args = {}
+        if 'total_count' in _dict:
+            args['total_count'] = _dict.get('total_count')
+        else:
+            raise ValueError('Required property \'total_count\' not present in DomainsList JSON')
+        if 'offset' in _dict:
+            args['offset'] = _dict.get('offset')
+        else:
+            raise ValueError('Required property \'offset\' not present in DomainsList JSON')
+        if 'limit' in _dict:
+            args['limit'] = _dict.get('limit')
+        else:
+            raise ValueError('Required property \'limit\' not present in DomainsList JSON')
+        if 'domains' in _dict:
+            args['domains'] = [DomainListItem.from_dict(v) for v in _dict.get('domains')]
+        else:
+            raise ValueError('Required property \'domains\' not present in DomainsList JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a DomainsList object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'total_count') and self.total_count is not None:
+            _dict['total_count'] = self.total_count
+        if hasattr(self, 'offset') and self.offset is not None:
+            _dict['offset'] = self.offset
+        if hasattr(self, 'limit') and self.limit is not None:
+            _dict['limit'] = self.limit
+        if hasattr(self, 'domains') and self.domains is not None:
+            domains_list = []
+            for v in self.domains:
+                if isinstance(v, dict):
+                    domains_list.append(v)
+                else:
+                    domains_list.append(v.to_dict())
+            _dict['domains'] = domains_list
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this DomainsList object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'DomainsList') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'DomainsList') -> bool:
         """Return `true` when self and other are not equal, false otherwise."""
         return not self == other
 
@@ -6202,7 +7276,7 @@ class Metric:
     """
     Payload describing metrics request.
 
-    :attr str key: (optional) key.
+    :attr str key: (optional) Delivery status of an email metric.
     :attr int doc_count: (optional) doc count.
     :attr Histrogram histogram: (optional) Payload describing histogram.
     """
@@ -6217,7 +7291,7 @@ class Metric:
         """
         Initialize a Metric object.
 
-        :param str key: (optional) key.
+        :param str key: (optional) Delivery status of an email metric.
         :param int doc_count: (optional) doc count.
         :param Histrogram histogram: (optional) Payload describing histogram.
         """
@@ -6276,14 +7350,15 @@ class Metric:
 
     class KeyEnum(str, Enum):
         """
-        key.
+        Delivery status of an email metric.
         """
 
+        SUBMITTED = 'submitted'
+        SUCCESS = 'success'
+        OPENED = 'opened'
         BOUNCED = 'bounced'
         DEFERRED = 'deferred'
-        OPENED = 'opened'
-        SUCCESS = 'success'
-        SUBMITTED = 'submitted'
+        CLICKED = 'clicked'
 
 
 class Metrics:
@@ -6347,6 +7422,436 @@ class Metrics:
         return self.__dict__ == other.__dict__
 
     def __ne__(self, other: 'Metrics') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class MetricsReportClick:
+    """
+    A link click recorded for a notification.
+
+    :attr str url: (optional) Clicked URL.
+    :attr datetime clicked_at: (optional) Time of the click.
+    """
+
+    def __init__(
+        self,
+        *,
+        url: str = None,
+        clicked_at: datetime = None,
+    ) -> None:
+        """
+        Initialize a MetricsReportClick object.
+
+        :param str url: (optional) Clicked URL.
+        :param datetime clicked_at: (optional) Time of the click.
+        """
+        self.url = url
+        self.clicked_at = clicked_at
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'MetricsReportClick':
+        """Initialize a MetricsReportClick object from a json dictionary."""
+        args = {}
+        if 'url' in _dict:
+            args['url'] = _dict.get('url')
+        if 'clicked_at' in _dict:
+            args['clicked_at'] = string_to_datetime(_dict.get('clicked_at'))
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a MetricsReportClick object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'url') and self.url is not None:
+            _dict['url'] = self.url
+        if hasattr(self, 'clicked_at') and self.clicked_at is not None:
+            _dict['clicked_at'] = datetime_to_string(self.clicked_at)
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this MetricsReportClick object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'MetricsReportClick') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'MetricsReportClick') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class MetricsReportItem:
+    """
+    Deliverability report record, one per notification and recipient.
+
+    :attr datetime timestamp: (optional) Time of the latest event.
+    :attr str status: (optional) Delivery status of an email metric.
+    :attr str notification_type: (optional) Notification type.
+    :attr str subscription_id: (optional) Subscription ID.
+    :attr str notification_id: (optional) Notification ID.
+    :attr str destination_id: (optional) Destination ID.
+    :attr str topic_id: (optional) Topic ID.
+    :attr str source_id: (optional) Source ID.
+    :attr str template_id: (optional) Template ID.
+    :attr str email_address: (optional) Recipient email.
+    :attr str email_from: (optional) Sender email address.
+    :attr str sender_name: (optional) Sender display name.
+    :attr str subject: (optional) Email subject.
+    :attr str error_message: (optional) Bounce or deferral reason, empty if none.
+    :attr str ip_address: (optional) Sending IP.
+    :attr str domain: (optional) Sending domain.
+    :attr str username: (optional) SMTP username.
+    :attr str smtp_config_id: (optional) SMTP configuration ID.
+    :attr datetime sent: (optional) Submitted timestamp.
+    :attr datetime delivered: (optional) Delivered timestamp.
+    :attr datetime opened: (optional) Opened timestamp.
+    :attr datetime bounced: (optional) Bounced timestamp.
+    :attr datetime deferred: (optional) Deferred timestamp.
+    :attr List[MetricsReportClick] clicks: (optional) Link clicks.
+    """
+
+    def __init__(
+        self,
+        *,
+        timestamp: datetime = None,
+        status: str = None,
+        notification_type: str = None,
+        subscription_id: str = None,
+        notification_id: str = None,
+        destination_id: str = None,
+        topic_id: str = None,
+        source_id: str = None,
+        template_id: str = None,
+        email_address: str = None,
+        email_from: str = None,
+        sender_name: str = None,
+        subject: str = None,
+        error_message: str = None,
+        ip_address: str = None,
+        domain: str = None,
+        username: str = None,
+        smtp_config_id: str = None,
+        sent: datetime = None,
+        delivered: datetime = None,
+        opened: datetime = None,
+        bounced: datetime = None,
+        deferred: datetime = None,
+        clicks: List['MetricsReportClick'] = None,
+    ) -> None:
+        """
+        Initialize a MetricsReportItem object.
+
+        :param datetime timestamp: (optional) Time of the latest event.
+        :param str status: (optional) Delivery status of an email metric.
+        :param str notification_type: (optional) Notification type.
+        :param str subscription_id: (optional) Subscription ID.
+        :param str notification_id: (optional) Notification ID.
+        :param str destination_id: (optional) Destination ID.
+        :param str topic_id: (optional) Topic ID.
+        :param str source_id: (optional) Source ID.
+        :param str template_id: (optional) Template ID.
+        :param str email_address: (optional) Recipient email.
+        :param str email_from: (optional) Sender email address.
+        :param str sender_name: (optional) Sender display name.
+        :param str subject: (optional) Email subject.
+        :param str error_message: (optional) Bounce or deferral reason, empty if
+               none.
+        :param str ip_address: (optional) Sending IP.
+        :param str domain: (optional) Sending domain.
+        :param str username: (optional) SMTP username.
+        :param str smtp_config_id: (optional) SMTP configuration ID.
+        :param datetime sent: (optional) Submitted timestamp.
+        :param datetime delivered: (optional) Delivered timestamp.
+        :param datetime opened: (optional) Opened timestamp.
+        :param datetime bounced: (optional) Bounced timestamp.
+        :param datetime deferred: (optional) Deferred timestamp.
+        :param List[MetricsReportClick] clicks: (optional) Link clicks.
+        """
+        self.timestamp = timestamp
+        self.status = status
+        self.notification_type = notification_type
+        self.subscription_id = subscription_id
+        self.notification_id = notification_id
+        self.destination_id = destination_id
+        self.topic_id = topic_id
+        self.source_id = source_id
+        self.template_id = template_id
+        self.email_address = email_address
+        self.email_from = email_from
+        self.sender_name = sender_name
+        self.subject = subject
+        self.error_message = error_message
+        self.ip_address = ip_address
+        self.domain = domain
+        self.username = username
+        self.smtp_config_id = smtp_config_id
+        self.sent = sent
+        self.delivered = delivered
+        self.opened = opened
+        self.bounced = bounced
+        self.deferred = deferred
+        self.clicks = clicks
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'MetricsReportItem':
+        """Initialize a MetricsReportItem object from a json dictionary."""
+        args = {}
+        if 'timestamp' in _dict:
+            args['timestamp'] = string_to_datetime(_dict.get('timestamp'))
+        if 'status' in _dict:
+            args['status'] = _dict.get('status')
+        if 'notification_type' in _dict:
+            args['notification_type'] = _dict.get('notification_type')
+        if 'subscription_id' in _dict:
+            args['subscription_id'] = _dict.get('subscription_id')
+        if 'notification_id' in _dict:
+            args['notification_id'] = _dict.get('notification_id')
+        if 'destination_id' in _dict:
+            args['destination_id'] = _dict.get('destination_id')
+        if 'topic_id' in _dict:
+            args['topic_id'] = _dict.get('topic_id')
+        if 'source_id' in _dict:
+            args['source_id'] = _dict.get('source_id')
+        if 'template_id' in _dict:
+            args['template_id'] = _dict.get('template_id')
+        if 'email_address' in _dict:
+            args['email_address'] = _dict.get('email_address')
+        if 'email_from' in _dict:
+            args['email_from'] = _dict.get('email_from')
+        if 'sender_name' in _dict:
+            args['sender_name'] = _dict.get('sender_name')
+        if 'subject' in _dict:
+            args['subject'] = _dict.get('subject')
+        if 'error_message' in _dict:
+            args['error_message'] = _dict.get('error_message')
+        if 'ip_address' in _dict:
+            args['ip_address'] = _dict.get('ip_address')
+        if 'domain' in _dict:
+            args['domain'] = _dict.get('domain')
+        if 'username' in _dict:
+            args['username'] = _dict.get('username')
+        if 'smtp_config_id' in _dict:
+            args['smtp_config_id'] = _dict.get('smtp_config_id')
+        if 'sent' in _dict:
+            args['sent'] = string_to_datetime(_dict.get('sent'))
+        if 'delivered' in _dict:
+            args['delivered'] = string_to_datetime(_dict.get('delivered'))
+        if 'opened' in _dict:
+            args['opened'] = string_to_datetime(_dict.get('opened'))
+        if 'bounced' in _dict:
+            args['bounced'] = string_to_datetime(_dict.get('bounced'))
+        if 'deferred' in _dict:
+            args['deferred'] = string_to_datetime(_dict.get('deferred'))
+        if 'clicks' in _dict:
+            args['clicks'] = [MetricsReportClick.from_dict(v) for v in _dict.get('clicks')]
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a MetricsReportItem object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'timestamp') and self.timestamp is not None:
+            _dict['timestamp'] = datetime_to_string(self.timestamp)
+        if hasattr(self, 'status') and self.status is not None:
+            _dict['status'] = self.status
+        if hasattr(self, 'notification_type') and self.notification_type is not None:
+            _dict['notification_type'] = self.notification_type
+        if hasattr(self, 'subscription_id') and self.subscription_id is not None:
+            _dict['subscription_id'] = self.subscription_id
+        if hasattr(self, 'notification_id') and self.notification_id is not None:
+            _dict['notification_id'] = self.notification_id
+        if hasattr(self, 'destination_id') and self.destination_id is not None:
+            _dict['destination_id'] = self.destination_id
+        if hasattr(self, 'topic_id') and self.topic_id is not None:
+            _dict['topic_id'] = self.topic_id
+        if hasattr(self, 'source_id') and self.source_id is not None:
+            _dict['source_id'] = self.source_id
+        if hasattr(self, 'template_id') and self.template_id is not None:
+            _dict['template_id'] = self.template_id
+        if hasattr(self, 'email_address') and self.email_address is not None:
+            _dict['email_address'] = self.email_address
+        if hasattr(self, 'email_from') and self.email_from is not None:
+            _dict['email_from'] = self.email_from
+        if hasattr(self, 'sender_name') and self.sender_name is not None:
+            _dict['sender_name'] = self.sender_name
+        if hasattr(self, 'subject') and self.subject is not None:
+            _dict['subject'] = self.subject
+        if hasattr(self, 'error_message') and self.error_message is not None:
+            _dict['error_message'] = self.error_message
+        if hasattr(self, 'ip_address') and self.ip_address is not None:
+            _dict['ip_address'] = self.ip_address
+        if hasattr(self, 'domain') and self.domain is not None:
+            _dict['domain'] = self.domain
+        if hasattr(self, 'username') and self.username is not None:
+            _dict['username'] = self.username
+        if hasattr(self, 'smtp_config_id') and self.smtp_config_id is not None:
+            _dict['smtp_config_id'] = self.smtp_config_id
+        if hasattr(self, 'sent') and self.sent is not None:
+            _dict['sent'] = datetime_to_string(self.sent)
+        if hasattr(self, 'delivered') and self.delivered is not None:
+            _dict['delivered'] = datetime_to_string(self.delivered)
+        if hasattr(self, 'opened') and self.opened is not None:
+            _dict['opened'] = datetime_to_string(self.opened)
+        if hasattr(self, 'bounced') and self.bounced is not None:
+            _dict['bounced'] = datetime_to_string(self.bounced)
+        if hasattr(self, 'deferred') and self.deferred is not None:
+            _dict['deferred'] = datetime_to_string(self.deferred)
+        if hasattr(self, 'clicks') and self.clicks is not None:
+            clicks_list = []
+            for v in self.clicks:
+                if isinstance(v, dict):
+                    clicks_list.append(v)
+                else:
+                    clicks_list.append(v.to_dict())
+            _dict['clicks'] = clicks_list
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this MetricsReportItem object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'MetricsReportItem') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'MetricsReportItem') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+    class StatusEnum(str, Enum):
+        """
+        Delivery status of an email metric.
+        """
+
+        SUBMITTED = 'submitted'
+        SUCCESS = 'success'
+        OPENED = 'opened'
+        BOUNCED = 'bounced'
+        DEFERRED = 'deferred'
+        CLICKED = 'clicked'
+
+    class NotificationTypeEnum(str, Enum):
+        """
+        Notification type.
+        """
+
+        SMTP_CUSTOM = 'smtp_custom'
+        SMTP_INTERFACE = 'smtp_interface'
+
+
+class MetricsReports:
+    """
+    Payload describing a deliverability report, sorted by timestamp descending.
+
+    :attr List[MetricsReportItem] metrics: array of report records.
+    :attr int total_count: total number of report records.
+    :attr int offset: Current offset.
+    :attr int limit: limit to show report records.
+    """
+
+    def __init__(
+        self,
+        metrics: List['MetricsReportItem'],
+        total_count: int,
+        offset: int,
+        limit: int,
+    ) -> None:
+        """
+        Initialize a MetricsReports object.
+
+        :param List[MetricsReportItem] metrics: array of report records.
+        :param int total_count: total number of report records.
+        :param int offset: Current offset.
+        :param int limit: limit to show report records.
+        """
+        self.metrics = metrics
+        self.total_count = total_count
+        self.offset = offset
+        self.limit = limit
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'MetricsReports':
+        """Initialize a MetricsReports object from a json dictionary."""
+        args = {}
+        if 'metrics' in _dict:
+            args['metrics'] = [MetricsReportItem.from_dict(v) for v in _dict.get('metrics')]
+        else:
+            raise ValueError('Required property \'metrics\' not present in MetricsReports JSON')
+        if 'total_count' in _dict:
+            args['total_count'] = _dict.get('total_count')
+        else:
+            raise ValueError('Required property \'total_count\' not present in MetricsReports JSON')
+        if 'offset' in _dict:
+            args['offset'] = _dict.get('offset')
+        else:
+            raise ValueError('Required property \'offset\' not present in MetricsReports JSON')
+        if 'limit' in _dict:
+            args['limit'] = _dict.get('limit')
+        else:
+            raise ValueError('Required property \'limit\' not present in MetricsReports JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a MetricsReports object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'metrics') and self.metrics is not None:
+            metrics_list = []
+            for v in self.metrics:
+                if isinstance(v, dict):
+                    metrics_list.append(v)
+                else:
+                    metrics_list.append(v.to_dict())
+            _dict['metrics'] = metrics_list
+        if hasattr(self, 'total_count') and self.total_count is not None:
+            _dict['total_count'] = self.total_count
+        if hasattr(self, 'offset') and self.offset is not None:
+            _dict['offset'] = self.offset
+        if hasattr(self, 'limit') and self.limit is not None:
+            _dict['limit'] = self.limit
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this MetricsReports object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'MetricsReports') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'MetricsReports') -> bool:
         """Return `true` when self and other are not equal, false otherwise."""
         return not self == other
 
@@ -7771,6 +9276,8 @@ class SMTPConfiguration:
     :attr str name: SMTP name.
     :attr str description: (optional) SMTP description.
     :attr str domain: Domain Name.
+    :attr str domain_id: (optional) Domain ID from the Domains API. Not returned for
+          SMTP configurations created before domain IDs were introduced.
     :attr SMTPConfig config: Payload describing a SMTP configuration.
     :attr datetime updated_at: Created time.
     """
@@ -7784,6 +9291,7 @@ class SMTPConfiguration:
         updated_at: datetime,
         *,
         description: str = None,
+        domain_id: str = None,
     ) -> None:
         """
         Initialize a SMTPConfiguration object.
@@ -7794,11 +9302,14 @@ class SMTPConfiguration:
         :param SMTPConfig config: Payload describing a SMTP configuration.
         :param datetime updated_at: Created time.
         :param str description: (optional) SMTP description.
+        :param str domain_id: (optional) Domain ID from the Domains API. Not
+               returned for SMTP configurations created before domain IDs were introduced.
         """
         self.id = id
         self.name = name
         self.description = description
         self.domain = domain
+        self.domain_id = domain_id
         self.config = config
         self.updated_at = updated_at
 
@@ -7820,6 +9331,8 @@ class SMTPConfiguration:
             args['domain'] = _dict.get('domain')
         else:
             raise ValueError('Required property \'domain\' not present in SMTPConfiguration JSON')
+        if 'domain_id' in _dict:
+            args['domain_id'] = _dict.get('domain_id')
         if 'config' in _dict:
             args['config'] = SMTPConfig.from_dict(_dict.get('config'))
         else:
@@ -7846,6 +9359,8 @@ class SMTPConfiguration:
             _dict['description'] = self.description
         if hasattr(self, 'domain') and self.domain is not None:
             _dict['domain'] = self.domain
+        if hasattr(self, 'domain_id') and self.domain_id is not None:
+            _dict['domain_id'] = self.domain_id
         if hasattr(self, 'config') and self.config is not None:
             if isinstance(self.config, dict):
                 _dict['config'] = self.config
@@ -8013,6 +9528,7 @@ class SMTPCreateResponse:
     :attr str name: SMTP name.
     :attr str description: (optional) SMTP description.
     :attr str domain: Domain Name.
+    :attr str domain_id: Domain ID from the Domains API.
     :attr SMTPConfig config: Payload describing a SMTP configuration.
     :attr datetime created_at: Created time.
     """
@@ -8022,6 +9538,7 @@ class SMTPCreateResponse:
         id: str,
         name: str,
         domain: str,
+        domain_id: str,
         config: 'SMTPConfig',
         created_at: datetime,
         *,
@@ -8033,6 +9550,7 @@ class SMTPCreateResponse:
         :param str id: SMTP ID.
         :param str name: SMTP name.
         :param str domain: Domain Name.
+        :param str domain_id: Domain ID from the Domains API.
         :param SMTPConfig config: Payload describing a SMTP configuration.
         :param datetime created_at: Created time.
         :param str description: (optional) SMTP description.
@@ -8041,6 +9559,7 @@ class SMTPCreateResponse:
         self.name = name
         self.description = description
         self.domain = domain
+        self.domain_id = domain_id
         self.config = config
         self.created_at = created_at
 
@@ -8062,6 +9581,10 @@ class SMTPCreateResponse:
             args['domain'] = _dict.get('domain')
         else:
             raise ValueError('Required property \'domain\' not present in SMTPCreateResponse JSON')
+        if 'domain_id' in _dict:
+            args['domain_id'] = _dict.get('domain_id')
+        else:
+            raise ValueError('Required property \'domain_id\' not present in SMTPCreateResponse JSON')
         if 'config' in _dict:
             args['config'] = SMTPConfig.from_dict(_dict.get('config'))
         else:
@@ -8088,6 +9611,8 @@ class SMTPCreateResponse:
             _dict['description'] = self.description
         if hasattr(self, 'domain') and self.domain is not None:
             _dict['domain'] = self.domain
+        if hasattr(self, 'domain_id') and self.domain_id is not None:
+            _dict['domain_id'] = self.domain_id
         if hasattr(self, 'config') and self.config is not None:
             if isinstance(self.config, dict):
                 _dict['config'] = self.config
@@ -11757,29 +13282,38 @@ class DestinationConfigOneOfCodeEngineDestinationConfig(DestinationConfigOneOf):
 
 class DestinationConfigOneOfCustomDomainEmailDestinationConfig(DestinationConfigOneOf):
     """
-    Payload describing a custom Domain Email destination configuration.
+    Payload describing a custom Domain Email destination configuration. In a request, pass
+    either domain or domain_id, but not both. The response includes both.
 
-    :attr str domain: Email Domain.
+    :attr str domain: (optional) Email Domain. In a request, pass either domain or
+          domain_id, but not both.
+    :attr str domain_id: (optional) Domain ID. In a request, pass either domain_id
+          or domain, but not both.
     :attr DKIMAttributes dkim: (optional) The DKIM attributes.
     :attr SPFAttributes spf: (optional) The SPF attributes.
     """
 
     def __init__(
         self,
-        domain: str,
         *,
+        domain: str = None,
+        domain_id: str = None,
         dkim: 'DKIMAttributes' = None,
         spf: 'SPFAttributes' = None,
     ) -> None:
         """
         Initialize a DestinationConfigOneOfCustomDomainEmailDestinationConfig object.
 
-        :param str domain: Email Domain.
+        :param str domain: (optional) Email Domain. In a request, pass either
+               domain or domain_id, but not both.
+        :param str domain_id: (optional) Domain ID. In a request, pass either
+               domain_id or domain, but not both.
         :param DKIMAttributes dkim: (optional) The DKIM attributes.
         :param SPFAttributes spf: (optional) The SPF attributes.
         """
         # pylint: disable=super-init-not-called
         self.domain = domain
+        self.domain_id = domain_id
         self.dkim = dkim
         self.spf = spf
 
@@ -11789,10 +13323,8 @@ class DestinationConfigOneOfCustomDomainEmailDestinationConfig(DestinationConfig
         args = {}
         if 'domain' in _dict:
             args['domain'] = _dict.get('domain')
-        else:
-            raise ValueError(
-                'Required property \'domain\' not present in DestinationConfigOneOfCustomDomainEmailDestinationConfig JSON'
-            )
+        if 'domain_id' in _dict:
+            args['domain_id'] = _dict.get('domain_id')
         if 'dkim' in _dict:
             args['dkim'] = DKIMAttributes.from_dict(_dict.get('dkim'))
         if 'spf' in _dict:
@@ -11809,6 +13341,8 @@ class DestinationConfigOneOfCustomDomainEmailDestinationConfig(DestinationConfig
         _dict = {}
         if hasattr(self, 'domain') and self.domain is not None:
             _dict['domain'] = self.domain
+        if hasattr(self, 'domain_id') and self.domain_id is not None:
+            _dict['domain_id'] = self.domain_id
         if hasattr(self, 'dkim') and self.dkim is not None:
             if isinstance(self.dkim, dict):
                 _dict['dkim'] = self.dkim
