@@ -132,6 +132,7 @@ app_config_crn = ""
 app_config_template_body = ""
 app_config_template_id = ""
 smtp_user_to_clone = ""
+domain_id = ""
 
 
 ##############################################################################
@@ -2049,7 +2050,7 @@ class TestEventNotificationsV1Examples:
             subscription = self.event_notifications_service.create_subscription(
                 instance_id,
                 name,
-                destination_id=destination_id16,
+                destination_id=[destination_id16],
                 topic_id=topic_id,
                 attributes=subscription_create_attributes_model,
                 description=description,
@@ -2695,9 +2696,9 @@ class TestEventNotificationsV1Examples:
                 gte,
                 lte,
                 destination_type=destination_type,
-                destination_id=destination_id16,
+                destination_id=[destination_id16],
                 subscription_id=subscription_id6,
-                source_id=source_id,
+                source_id=[source_id],
                 email_to=email_to,
                 notification_id=notificationID,
                 subject=subject,
@@ -2724,9 +2725,9 @@ class TestEventNotificationsV1Examples:
                 instance_id,
                 gte,
                 lte,
-                smtp_config_id=smtp_config_id,
+                smtp_config_id=[smtp_config_id],
                 subscription_id=subscription_id6,
-                source_id=source_id,
+                source_id=[source_id],
                 email_to=email_to,
                 notification_id=notificationID,
                 subject=subject,
@@ -2755,9 +2756,9 @@ class TestEventNotificationsV1Examples:
                 gte,
                 lte,
                 destination_type=destination_type,
-                destination_id=destination_id16,
+                destination_id=[destination_id16],
                 subscription_id=subscription_id6,
-                source_id=source_id,
+                source_id=[source_id],
                 email_to=email_to,
                 notification_id=notificationID,
                 subject=subject,
@@ -2784,9 +2785,9 @@ class TestEventNotificationsV1Examples:
                 instance_id,
                 gte,
                 lte,
-                smtp_config_id=smtp_config_id,
+                smtp_config_id=[smtp_config_id],
                 subscription_id=subscription_id6,
-                source_id=source_id,
+                source_id=[source_id],
                 email_to=email_to,
                 notification_id=notificationID,
                 subject=subject,
@@ -2795,6 +2796,290 @@ class TestEventNotificationsV1Examples:
             bounce_metric_response = get_bounce_metrics_response.get_result()
             print(json.dumps(bounce_metric_response, indent=2))
             # end-bounce-metrics
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_get_metrics_with_filters_example(self):
+        try:
+            print("\nget_metrics() result:")
+            # begin-metrics-filters
+            destination_type = "smtp_custom"
+            gte = "2026-06-01T17:18:43Z"
+            lte = "2026-06-08T17:18:43Z"
+            email_to = "testuser@in.ibm.com"
+            email_from = "testsender@in.ibm.com"
+            subject = "The Metric Test"
+
+            get_metrics_response = self.event_notifications_service.get_metrics(
+                instance_id,
+                gte,
+                lte,
+                destination_type=destination_type,
+                destination_id=[destination_id16],
+                subscription_id=subscription_id6,
+                source_id=[source_id],
+                topic_id=[topic_id],
+                template_id=[template_notification_id],
+                domain=["mailx.event-notifications.test.cloud.ibm.com"],
+                username=["testuser"],
+                email_to=email_to,
+                email_from=email_from,
+                notification_id=notificationID,
+                subject=subject,
+            )
+
+            metric_response = get_metrics_response.get_result()
+            print(json.dumps(metric_response, indent=2))
+            # end-metrics-filters
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_get_metrics_with_smtp_interface_example(self):
+        try:
+            print("\nget_metrics() result:")
+            # begin-metrics-smtp-interface
+            destination_type = "smtp_interface"
+            gte = "2026-06-01T17:18:43Z"
+            lte = "2026-06-03T17:18:43Z"
+
+            get_metrics_response = self.event_notifications_service.get_metrics(
+                instance_id,
+                gte,
+                lte,
+                destination_type=destination_type,
+                smtp_config_id=[smtp_config_id],
+                destination_id=[destination_id16],
+                source_id=[source_id],
+            )
+
+            metric_response = get_metrics_response.get_result()
+            print(json.dumps(metric_response, indent=2))
+            # end-metrics-smtp-interface
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_get_bounce_metrics_with_smtp_interface_example(self):
+        try:
+            print("\nget_bounce_metrics() result:")
+            # begin-bounce-metrics-smtp-interface
+            destination_type = "smtp_interface"
+            gte = "2026-06-08T17:18:43Z"
+            lte = "2026-06-09T17:18:43Z"
+
+            get_bounce_metrics_response = self.event_notifications_service.get_bounce_metrics(
+                instance_id,
+                gte,
+                lte,
+                destination_type=destination_type,
+                smtp_config_id=[smtp_config_id],
+                destination_id=[destination_id16],
+                source_id=[source_id],
+            )
+
+            bounce_metric_response = get_bounce_metrics_response.get_result()
+            print(json.dumps(bounce_metric_response, indent=2))
+            # end-bounce-metrics-smtp-interface
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_get_metrics_reports_with_destination_type_example(self):
+        try:
+            print("\nget_metrics_reports() result:")
+            # begin-metrics-reports
+            destination_type = "smtp_custom"
+            gte = "2026-06-01T17:18:43Z"
+            lte = "2026-06-08T17:18:43Z"
+            email_to = "testuser@in.ibm.com"
+            email_from = "testsender@in.ibm.com"
+            subject = "The Metric Test"
+            status = "submitted"
+            limit = 10
+            offset = 0
+
+            get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+                instance_id,
+                gte,
+                lte,
+                destination_type=destination_type,
+                destination_id=[destination_id16],
+                subscription_id=subscription_id6,
+                source_id=[source_id],
+                topic_id=[topic_id],
+                template_id=[template_notification_id],
+                domain=["mailx.event-notifications.test.cloud.ibm.com"],
+                username=["testuser"],
+                email_to=email_to,
+                email_from=email_from,
+                notification_id=notificationID,
+                subject=subject,
+                status=status,
+                limit=limit,
+                offset=offset,
+            )
+
+            metric_reports_response = get_metrics_reports_response.get_result()
+            print(json.dumps(metric_reports_response, indent=2))
+            # end-metrics-reports
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_get_metrics_reports_with_smtp_config_id_example(self):
+        try:
+            print("\nget_metrics_reports() result:")
+            # begin-metrics-reports-smtp-config-id
+            gte = "2026-06-01T17:18:43Z"
+            lte = "2026-06-03T17:18:43Z"
+            email_to = "testuser@in.ibm.com"
+            email_from = "testsender@in.ibm.com"
+            subject = "The Metric Test"
+
+            get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+                instance_id,
+                gte,
+                lte,
+                smtp_config_id=[smtp_config_id],
+                subscription_id=subscription_id6,
+                source_id=[source_id],
+                email_to=email_to,
+                email_from=email_from,
+                notification_id=notificationID,
+                subject=subject,
+            )
+
+            metric_reports_response = get_metrics_reports_response.get_result()
+            print(json.dumps(metric_reports_response, indent=2))
+            # end-metrics-reports-smtp-config-id
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_get_metrics_reports_with_smtp_interface_example(self):
+        try:
+            print("\nget_metrics_reports() result:")
+            # begin-metrics-reports-smtp-interface
+            destination_type = "smtp_interface"
+            gte = "2026-06-01T17:18:43Z"
+            lte = "2026-06-03T17:18:43Z"
+
+            get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+                instance_id,
+                gte,
+                lte,
+                destination_type=destination_type,
+                smtp_config_id=[smtp_config_id],
+                destination_id=[destination_id16],
+                source_id=[source_id],
+            )
+
+            metric_reports_response = get_metrics_reports_response.get_result()
+            print(json.dumps(metric_reports_response, indent=2))
+            # end-metrics-reports-smtp-interface
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_create_domain_example(self):
+        try:
+            print("\ncreate_domain() result:")
+            # begin-create_domain
+            global domain_id
+            domain = "mailx.event-notifications.test.cloud.ibm.com"
+            description = "Domain description"
+
+            create_domain_response = self.event_notifications_service.create_domain(
+                instance_id, domain, description=description
+            )
+
+            domain_response = create_domain_response.get_result()
+            print(json.dumps(domain_response, indent=2))
+            domain_obj = DomainResponse.from_dict(domain_response)
+            domain_id = domain_obj.id
+            # end-create_domain
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_list_domains_example(self):
+        try:
+            print("\nlist_domains() result:")
+            # begin-list_domains
+            list_domains_response = self.event_notifications_service.list_domains(
+                instance_id,
+                limit=10,
+                offset=0,
+                search=search,
+            )
+
+            domains_result = list_domains_response.get_result()
+            print(json.dumps(domains_result, indent=2))
+            # end-list_domains
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_get_domain_example(self):
+        try:
+            print("\nget_domain() result:")
+            # begin-get_domain
+            get_domain_response = self.event_notifications_service.get_domain(
+                instance_id,
+                id=domain_id,
+            )
+
+            get_domain_result = get_domain_response.get_result()
+            print(json.dumps(get_domain_result, indent=2))
+            # end-get_domain
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_update_domain_example(self):
+        try:
+            print("\nupdate_domain() result:")
+            # begin-update_domain
+            description = "Updated Domain description"
+
+            update_domain_response = self.event_notifications_service.update_domain(
+                instance_id,
+                id=domain_id,
+                description=description,
+            )
+
+            update_domain_result = update_domain_response.get_result()
+            print(json.dumps(update_domain_result, indent=2))
+            # end-update_domain
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_verify_domain_example(self):
+        try:
+            print("\nverify_domain() result:")
+            # begin-verify_domain
+            verify_domain_response = self.event_notifications_service.verify_domain(
+                instance_id,
+                id=domain_id,
+            )
+
+            verify_domain_result = verify_domain_response.get_result()
+            print(json.dumps(verify_domain_result, indent=2))
+            # end-verify_domain
 
         except ApiException as e:
             pytest.fail(str(e))
@@ -2811,7 +3096,7 @@ class TestEventNotificationsV1Examples:
             description = "SMTP description"
 
             create_smtp_config_response = self.event_notifications_service.create_smtp_configuration(
-                instance_id, name, domain, description=description
+                instance_id, name, domain=domain, description=description
             )
 
             smtp_response = create_smtp_config_response.get_result()
@@ -3070,6 +3355,19 @@ class TestEventNotificationsV1Examples:
 
             print(json.dumps(delete_smtp_config_response, indent=2))
             # end-delete_smtp_configuration
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_delete_domain_example(self):
+        try:
+            print("\n test_delete_domain_example() result:")
+            # begin-delete_domain
+            delete_domain_response = self.event_notifications_service.delete_domain(instance_id, id=domain_id)
+
+            print(json.dumps(delete_domain_response, indent=2))
+            # end-delete_domain
 
         except ApiException as e:
             pytest.fail(str(e))
