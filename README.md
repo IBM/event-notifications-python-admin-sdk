@@ -1,4 +1,4 @@
-# IBM Cloud Event Notifications Python Admin SDK 0.25.0
+# IBM Cloud Event Notifications Python Admin SDK 0.26.0
 
 Python client library to interact with various [IBM Cloud Event Notifications APIs](https://cloud.ibm.com/apidocs?category=event-notifications).
 
@@ -42,13 +42,13 @@ The IBM Cloud Event Notifications Python SDK allows developers to programmatical
 To install, use pip or easy_install:
 
 ```bash
-pip install --upgrade "ibm_eventnotifications>=0.25.0"
+pip install --upgrade "ibm_eventnotifications>=0.26.0"
 ```
 
 or
 
 ```bash
-easy_install --upgrade "ibm_eventnotifications>=0.25.0"
+easy_install --upgrade "ibm_eventnotifications>=0.26.0"
 ```
 
 ## Initialize SDK
