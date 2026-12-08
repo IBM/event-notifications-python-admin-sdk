@@ -131,6 +131,7 @@ app_config_crn = ""
 app_config_template_body = ""
 app_config_template_id = ""
 destination_id_sandbox = ""
+domain_id = ""
 
 
 class TestEventNotificationsV1:
@@ -3960,6 +3961,7 @@ class TestEventNotificationsV1:
         gte = "2026-06-01T17:18:43Z"
         lte = "2026-06-08T17:18:43Z"
         email_to = "testuser@in.ibm.com"
+        email_from = "testsender@in.ibm.com"
         subject = "The Metric Test"
 
         get_metrics_response = self.event_notifications_service.get_metrics(
@@ -3967,10 +3969,15 @@ class TestEventNotificationsV1:
             gte,
             lte,
             destination_type=destination_type,
-            destination_id=destination_id16,
+            destination_id=[destination_id16],
             subscription_id=subscription_id16,
-            source_id=source_id,
+            source_id=[source_id],
+            topic_id=[topic_id],
+            template_id=[template_notification_id],
+            domain=["mailx.event-notifications.test.cloud.ibm.com"],
+            username=["testuser"],
             email_to=email_to,
+            email_from=email_from,
             notification_id=notificationID,
             subject=subject,
         )
@@ -3981,20 +3988,22 @@ class TestEventNotificationsV1:
 
     @needscredentials
     def test_get_metrics_with_smtp_config_id(self):
-        smtp_config_id = "a986b071-72b9-4968-8bb2-5a8c36eb86e4"
+        smtp_config_id_val = "a986b071-72b9-4968-8bb2-5a8c36eb86e4"
         gte = "2026-06-01T17:18:43Z"
         lte = "2026-06-03T17:18:43Z"
         email_to = "testuser@in.ibm.com"
+        email_from = "testsender@in.ibm.com"
         subject = "The Metric Test"
 
         get_metrics_response = self.event_notifications_service.get_metrics(
             instance_id,
             gte,
             lte,
-            smtp_config_id=smtp_config_id,
+            smtp_config_id=[smtp_config_id_val],
             subscription_id=subscription_id16,
-            source_id=source_id,
+            source_id=[source_id],
             email_to=email_to,
+            email_from=email_from,
             notification_id=notificationID,
             subject=subject,
         )
@@ -4004,8 +4013,29 @@ class TestEventNotificationsV1:
         assert metric_response is not None
 
     @needscredentials
+    def test_get_metrics_with_smtp_interface(self):
+        smtp_config_id_val = "a986b071-72b9-4968-8bb2-5a8c36eb86e4"
+        gte = "2026-06-01T17:18:43Z"
+        lte = "2026-06-03T17:18:43Z"
+        destination_type = "smtp_interface"
+
+        get_metrics_response = self.event_notifications_service.get_metrics(
+            instance_id,
+            gte,
+            lte,
+            destination_type=destination_type,
+            smtp_config_id=[smtp_config_id_val],
+            destination_id=[destination_id16],
+            source_id=[source_id],
+        )
+
+        assert get_metrics_response.get_status_code() == 200
+        metric_response = get_metrics_response.get_result()
+        assert metric_response is not None
+
+    @needscredentials
     def test_get_bounce_metrics_with_smtp_config_id(self):
-        smtp_config_id = "a986b071-72b9-4968-8bb2-5a8c36eb86e4"
+        smtp_config_id_val = "a986b071-72b9-4968-8bb2-5a8c36eb86e4"
         gte = "2026-06-08T17:18:43Z"
         lte = "2026-06-09T17:18:43Z"
         email_to = "testuser@in.ibm.com"
@@ -4015,9 +4045,9 @@ class TestEventNotificationsV1:
             instance_id,
             gte,
             lte,
-            smtp_config_id=smtp_config_id,
+            smtp_config_id=[smtp_config_id_val],
             subscription_id=subscription_id16,
-            source_id=source_id,
+            source_id=[source_id],
             email_to=email_to,
             notification_id=notificationID,
             subject=subject,
@@ -4040,9 +4070,9 @@ class TestEventNotificationsV1:
             gte,
             lte,
             destination_type=destination_type,
-            destination_id=destination_id16,
+            destination_id=[destination_id16],
             subscription_id=subscription_id16,
-            source_id=source_id,
+            source_id=[source_id],
             email_to=email_to,
             notification_id=notificationID,
             subject=subject,
@@ -4053,6 +4083,224 @@ class TestEventNotificationsV1:
         assert bounce_metric_response is not None
 
     @needscredentials
+    def test_get_bounce_metrics_with_smtp_interface(self):
+        smtp_config_id_val = "a986b071-72b9-4968-8bb2-5a8c36eb86e4"
+        gte = "2026-06-08T17:18:43Z"
+        lte = "2026-06-09T17:18:43Z"
+        destination_type = "smtp_interface"
+
+        get_bounce_metrics_response = self.event_notifications_service.get_bounce_metrics(
+            instance_id,
+            gte,
+            lte,
+            destination_type=destination_type,
+            smtp_config_id=[smtp_config_id_val],
+            destination_id=[destination_id16],
+            source_id=[source_id],
+        )
+
+        assert get_bounce_metrics_response.get_status_code() == 200
+        bounce_metric_response = get_bounce_metrics_response.get_result()
+        assert bounce_metric_response is not None
+
+    @needscredentials
+    def test_get_metrics_reports_with_destination_type(self):
+
+        destination_type = "smtp_custom"
+        gte = "2026-06-01T17:18:43Z"
+        lte = "2026-06-08T17:18:43Z"
+        email_to = "testuser@in.ibm.com"
+        email_from = "testsender@in.ibm.com"
+        subject = "The Metric Test"
+        status = "submitted"
+        limit = 10
+        offset = 0
+
+        get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+            instance_id,
+            gte,
+            lte,
+            destination_type=destination_type,
+            destination_id=[destination_id16],
+            subscription_id=subscription_id16,
+            source_id=[source_id],
+            topic_id=[topic_id],
+            template_id=[template_notification_id],
+            domain=["mailx.event-notifications.test.cloud.ibm.com"],
+            username=["testuser"],
+            email_to=email_to,
+            email_from=email_from,
+            notification_id=notificationID,
+            subject=subject,
+            status=status,
+            limit=limit,
+            offset=offset,
+        )
+
+        assert get_metrics_reports_response.get_status_code() == 200
+        metric_reports_response = get_metrics_reports_response.get_result()
+        assert metric_reports_response is not None
+
+        metrics_reports = MetricsReports.from_dict(metric_reports_response)
+        assert metrics_reports is not None
+        assert metrics_reports.metrics is not None
+
+    @needscredentials
+    def test_get_metrics_reports_with_smtp_config_id(self):
+        smtp_config_id_val = "a986b071-72b9-4968-8bb2-5a8c36eb86e4"
+        gte = "2026-06-01T17:18:43Z"
+        lte = "2026-06-03T17:18:43Z"
+        email_to = "testuser@in.ibm.com"
+        email_from = "testsender@in.ibm.com"
+        subject = "The Metric Test"
+
+        get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+            instance_id,
+            gte,
+            lte,
+            smtp_config_id=[smtp_config_id_val],
+            subscription_id=subscription_id16,
+            source_id=[source_id],
+            email_to=email_to,
+            email_from=email_from,
+            notification_id=notificationID,
+            subject=subject,
+        )
+
+        assert get_metrics_reports_response.get_status_code() == 200
+        metric_reports_response = get_metrics_reports_response.get_result()
+        assert metric_reports_response is not None
+
+        metrics_reports = MetricsReports.from_dict(metric_reports_response)
+        assert metrics_reports is not None
+        assert metrics_reports.metrics is not None
+
+    @needscredentials
+    def test_get_metrics_reports_with_smtp_interface(self):
+        smtp_config_id_val = "a986b071-72b9-4968-8bb2-5a8c36eb86e4"
+        gte = "2026-06-01T17:18:43Z"
+        lte = "2026-06-03T17:18:43Z"
+        destination_type = "smtp_interface"
+
+        get_metrics_reports_response = self.event_notifications_service.get_metrics_reports(
+            instance_id,
+            gte,
+            lte,
+            destination_type=destination_type,
+            smtp_config_id=[smtp_config_id_val],
+            destination_id=[destination_id16],
+            source_id=[source_id],
+        )
+
+        assert get_metrics_reports_response.get_status_code() == 200
+        metric_reports_response = get_metrics_reports_response.get_result()
+        assert metric_reports_response is not None
+
+        metrics_reports = MetricsReports.from_dict(metric_reports_response)
+        assert metrics_reports is not None
+        assert metrics_reports.metrics is not None
+
+    @needscredentials
+    def test_create_domain(self):
+
+        global domain_id
+        domain = "mailx.event-notifications.test.cloud.ibm.com"
+        description = "Domain description"
+
+        create_domain_response = self.event_notifications_service.create_domain(
+            instance_id, domain, description=description
+        )
+
+        assert create_domain_response.get_status_code() == 201
+        domain_response = create_domain_response.get_result()
+        assert domain_response is not None
+
+        domain_obj = DomainResponse.from_dict(domain_response)
+
+        assert domain_obj is not None
+        assert domain_obj.domain == domain
+        assert domain_obj.description == description
+        assert domain_obj.id is not None
+        assert domain_obj.dkim_config is not None
+        assert domain_obj.spf_config is not None
+
+        domain_id = domain_obj.id
+
+    @needscredentials
+    def test_list_domains(self):
+
+        limit = 10
+        offset = 0
+        list_domains_response = self.event_notifications_service.list_domains(
+            instance_id,
+            limit=limit,
+            offset=offset,
+            search=search,
+        )
+
+        assert list_domains_response.get_status_code() == 200
+        domains_result = list_domains_response.get_result()
+        assert domains_result is not None
+
+        domains_list = DomainsList.from_dict(domains_result)
+        assert domains_list is not None
+        assert domains_list.domains is not None
+
+    @needscredentials
+    def test_get_domain(self):
+
+        get_domain_response = self.event_notifications_service.get_domain(
+            instance_id,
+            id=domain_id,
+        )
+
+        assert get_domain_response.get_status_code() == 200
+        get_domain_result = get_domain_response.get_result()
+        assert get_domain_result is not None
+
+        domain_obj = DomainResponse.from_dict(get_domain_result)
+        assert domain_obj is not None
+        assert domain_obj.id == domain_id
+        assert domain_obj.dkim_config is not None
+        assert domain_obj.spf_config is not None
+
+    @needscredentials
+    def test_update_domain(self):
+
+        description = "Updated Domain description"
+        update_domain_response = self.event_notifications_service.update_domain(
+            instance_id,
+            id=domain_id,
+            description=description,
+        )
+
+        assert update_domain_response.get_status_code() == 200
+        update_domain_result = update_domain_response.get_result()
+        assert update_domain_result is not None
+
+        domain_obj = DomainResponse.from_dict(update_domain_result)
+        assert domain_obj is not None
+        assert domain_obj.id == domain_id
+        assert domain_obj.description == description
+
+    @needscredentials
+    def test_verify_domain(self):
+
+        verify_domain_response = self.event_notifications_service.verify_domain(
+            instance_id,
+            id=domain_id,
+        )
+
+        assert verify_domain_response.get_status_code() == 200
+        verify_domain_result = verify_domain_response.get_result()
+        assert verify_domain_result is not None
+
+        domain_verify = DomainVerificationResponse.from_dict(verify_domain_result)
+        assert domain_verify is not None
+        assert domain_verify.dkim_verification is not None
+        assert domain_verify.spf_verification is not None
+
+    @needscredentials
     def test_create_smtp_configuration(self):
 
         global smtp_config_id
@@ -4061,7 +4309,7 @@ class TestEventNotificationsV1:
         description = "SMTP description"
 
         create_smtp_config_response = self.event_notifications_service.create_smtp_configuration(
-            instance_id, name, domain, description=description
+            instance_id, name, domain=domain, description=description
         )
 
         assert create_smtp_config_response.get_status_code() == 201
@@ -4316,6 +4564,14 @@ class TestEventNotificationsV1:
                 instance_id, id=smtp_config_id
             )
         assert delete_smtp_config_response.get_status_code() == 204
+
+    @needscredentials
+    def test_delete_domain(self):
+        for id in [
+            domain_id,
+        ]:
+            delete_domain_response = self.event_notifications_service.delete_domain(instance_id, id=id)
+        assert delete_domain_response.get_status_code() == 204
 
     @needscredentials
     def test_delete_subscription(self):
