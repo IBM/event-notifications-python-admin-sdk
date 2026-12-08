@@ -1,3 +1,10 @@
+# [0.26.0](https://github.com/IBM/event-notifications-python-admin-sdk/compare/v0.25.0...v0.26.0) (2026-12-08)
+
+
+### Features
+
+* email ux ([#86](https://github.com/IBM/event-notifications-python-admin-sdk/issues/86)) ([69c8fb6](https://github.com/IBM/event-notifications-python-admin-sdk/commit/69c8fb69f58461988b28eda5599d713565fd746f))
+
 # [0.25.0](https://github.com/IBM/event-notifications-python-admin-sdk/compare/v0.24.1...v0.25.0) (2026-09-17)
 
 
