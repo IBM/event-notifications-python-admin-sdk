@@ -1745,6 +1745,7 @@ class EventNotificationsV1(BaseService):
         icon_128x128_content_type: str = None,
         icon_128x128_2x: BinaryIO = None,
         icon_128x128_2x_content_type: str = None,
+        pool_id: str = None,
         **kwargs,
     ) -> DetailedResponse:
         """
@@ -1782,6 +1783,8 @@ class EventNotificationsV1(BaseService):
         :param BinaryIO icon_128x128_2x: (optional) Safari icon 128x128@2x.
         :param str icon_128x128_2x_content_type: (optional) The content type of
                icon_128x128_2x.
+        :param str pool_id: (optional) ID of the IP pool to assign to the
+               destination. Applicable to custom domain email destinations.
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `Destination` object
@@ -1832,6 +1835,8 @@ class EventNotificationsV1(BaseService):
             form_data.append(
                 ('icon_128x128_2x', (None, icon_128x128_2x, icon_128x128_2x_content_type or 'application/octet-stream'))
             )
+        if pool_id:
+            form_data.append(('pool_id', (None, pool_id, 'text/plain')))
 
         if 'headers' in kwargs:
             headers.update(kwargs.get('headers'))
@@ -3185,6 +3190,7 @@ class EventNotificationsV1(BaseService):
         *,
         name: str = None,
         description: str = None,
+        pool_id: str = None,
         **kwargs,
     ) -> DetailedResponse:
         """
@@ -3197,6 +3203,8 @@ class EventNotificationsV1(BaseService):
         :param str id: Unique identifier for SMTP.
         :param str name: (optional) SMTP name.
         :param str description: (optional) SMTP description.
+        :param str pool_id: (optional) ID of the IP pool to assign to the SMTP
+               configuration.
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `SMTPConfiguration` object
@@ -3217,6 +3225,7 @@ class EventNotificationsV1(BaseService):
         data = {
             'name': name,
             'description': description,
+            'pool_id': pool_id,
         }
         data = {k: v for (k, v) in data.items() if v is not None}
         data = json.dumps(data)
@@ -3843,7 +3852,9 @@ class EventNotificationsV1(BaseService):
         self,
         instance_id: str,
         id: str,
-        description: str,
+        *,
+        description: str = None,
+        pool_id: str = None,
         **kwargs,
     ) -> DetailedResponse:
         """
@@ -3854,7 +3865,8 @@ class EventNotificationsV1(BaseService):
         :param str instance_id: Unique identifier for IBM Cloud Event Notifications
                instance.
         :param str id: Unique identifier for Domain.
-        :param str description: Description of the Domain.
+        :param str description: (optional) Description of the Domain.
+        :param str pool_id: (optional) ID of the IP pool to assign to the Domain.
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `DomainResponse` object
@@ -3864,8 +3876,6 @@ class EventNotificationsV1(BaseService):
             raise ValueError('instance_id must be provided')
         if not id:
             raise ValueError('id must be provided')
-        if description is None:
-            raise ValueError('description must be provided')
         headers = {}
         sdk_headers = get_sdk_headers(
             service_name=self.DEFAULT_SERVICE_NAME,
@@ -3876,6 +3886,7 @@ class EventNotificationsV1(BaseService):
 
         data = {
             'description': description,
+            'pool_id': pool_id,
         }
         data = {k: v for (k, v) in data.items() if v is not None}
         data = json.dumps(data)
@@ -3942,6 +3953,407 @@ class EventNotificationsV1(BaseService):
         url = '/v1/instances/{instance_id}/domains/{id}/verify'.format(**path_param_dict)
         request = self.prepare_request(
             method='PATCH',
+            url=url,
+            headers=headers,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    #########################
+    # IPs
+    #########################
+
+    def create_ips(
+        self,
+        instance_id: str,
+        count: int,
+        *,
+        pool_id: str = None,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Create dedicated IPs.
+
+        Create dedicated IPs for the instance.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param int count: Number of IPs to create.
+        :param str pool_id: (optional) ID of the IP pool to create the IPs in.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `IPList` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if count is None:
+            raise ValueError('count must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='create_ips',
+        )
+        headers.update(sdk_headers)
+
+        data = {
+            'count': count,
+            'pool_id': pool_id,
+        }
+        data = {k: v for (k, v) in data.items() if v is not None}
+        data = json.dumps(data)
+        headers['content-type'] = 'application/json'
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id']
+        path_param_values = self.encode_path_vars(instance_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/ips'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='POST',
+            url=url,
+            headers=headers,
+            data=data,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def list_ips(
+        self,
+        instance_id: str,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        List dedicated IPs.
+
+        List all dedicated IPs of the instance.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `IPList` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='list_ips',
+        )
+        headers.update(sdk_headers)
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id']
+        path_param_values = self.encode_path_vars(instance_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/ips'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='GET',
+            url=url,
+            headers=headers,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def update_ip(
+        self,
+        instance_id: str,
+        ip: str,
+        pool_id: str,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Update a dedicated IP.
+
+        Update the pool of a dedicated IP.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str ip: Dedicated IP address.
+        :param str pool_id: ID of the IP pool to assign the IP to.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `IPResponse` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if not ip:
+            raise ValueError('ip must be provided')
+        if pool_id is None:
+            raise ValueError('pool_id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='update_ip',
+        )
+        headers.update(sdk_headers)
+
+        data = {
+            'pool_id': pool_id,
+        }
+        data = {k: v for (k, v) in data.items() if v is not None}
+        data = json.dumps(data)
+        headers['content-type'] = 'application/json'
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id', 'ip']
+        path_param_values = self.encode_path_vars(instance_id, ip)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/ips/{ip}'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='PATCH',
+            url=url,
+            headers=headers,
+            data=data,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    #########################
+    # Pools
+    #########################
+
+    def create_pool(
+        self,
+        instance_id: str,
+        name: str,
+        *,
+        description: str = None,
+        tags: List[str] = None,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Create an IP pool.
+
+        Create an IP pool for the instance.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str name: Name of the IP pool.
+        :param str description: (optional) Description of the IP pool.
+        :param List[str] tags: (optional) List of tags associated with the IP pool.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `PoolResponse` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if name is None:
+            raise ValueError('name must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='create_pool',
+        )
+        headers.update(sdk_headers)
+
+        data = {
+            'name': name,
+            'description': description,
+            'tags': tags,
+        }
+        data = {k: v for (k, v) in data.items() if v is not None}
+        data = json.dumps(data)
+        headers['content-type'] = 'application/json'
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id']
+        path_param_values = self.encode_path_vars(instance_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/pools'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='POST',
+            url=url,
+            headers=headers,
+            data=data,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def list_pools(
+        self,
+        instance_id: str,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        List IP pools.
+
+        List all IP pools of the instance.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `PoolList` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='list_pools',
+        )
+        headers.update(sdk_headers)
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id']
+        path_param_values = self.encode_path_vars(instance_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/pools'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='GET',
+            url=url,
+            headers=headers,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def update_pool(
+        self,
+        instance_id: str,
+        pool_id: str,
+        *,
+        name: str = None,
+        description: str = None,
+        tags: List[str] = None,
+        ips: List[str] = None,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Update an IP pool.
+
+        Update an IP pool.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str pool_id: Unique identifier for IP pool.
+        :param str name: (optional) Name of the IP pool.
+        :param str description: (optional) Description of the IP pool.
+        :param List[str] tags: (optional) List of tags associated with the IP pool.
+        :param List[str] ips: (optional) List of IPs to assign to the IP pool.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse with `dict` result representing a `PoolUpdateResponse` object
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if not pool_id:
+            raise ValueError('pool_id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='update_pool',
+        )
+        headers.update(sdk_headers)
+
+        data = {
+            'name': name,
+            'description': description,
+            'tags': tags,
+            'ips': ips,
+        }
+        data = {k: v for (k, v) in data.items() if v is not None}
+        data = json.dumps(data)
+        headers['content-type'] = 'application/json'
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+        headers['Accept'] = 'application/json'
+
+        path_param_keys = ['instance_id', 'pool_id']
+        path_param_values = self.encode_path_vars(instance_id, pool_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/pools/{pool_id}'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='PUT',
+            url=url,
+            headers=headers,
+            data=data,
+        )
+
+        response = self.send(request, **kwargs)
+        return response
+
+    def delete_pool(
+        self,
+        instance_id: str,
+        pool_id: str,
+        **kwargs,
+    ) -> DetailedResponse:
+        """
+        Delete an IP pool.
+
+        Delete an IP pool.
+
+        :param str instance_id: Unique identifier for IBM Cloud Event Notifications
+               instance.
+        :param str pool_id: Unique identifier for IP pool.
+        :param dict headers: A `dict` containing the request headers
+        :return: A `DetailedResponse` containing the result, headers and HTTP status code.
+        :rtype: DetailedResponse
+        """
+
+        if not instance_id:
+            raise ValueError('instance_id must be provided')
+        if not pool_id:
+            raise ValueError('pool_id must be provided')
+        headers = {}
+        sdk_headers = get_sdk_headers(
+            service_name=self.DEFAULT_SERVICE_NAME,
+            service_version='V1',
+            operation_id='delete_pool',
+        )
+        headers.update(sdk_headers)
+
+        if 'headers' in kwargs:
+            headers.update(kwargs.get('headers'))
+            del kwargs['headers']
+
+        path_param_keys = ['instance_id', 'pool_id']
+        path_param_values = self.encode_path_vars(instance_id, pool_id)
+        path_param_dict = dict(zip(path_param_keys, path_param_values))
+        url = '/v1/instances/{instance_id}/pools/{pool_id}'.format(**path_param_dict)
+        request = self.prepare_request(
+            method='DELETE',
             url=url,
             headers=headers,
         )
@@ -4532,6 +4944,10 @@ class Destination:
           in Cloud Object Storage bucket.
     :attr DestinationConfig config: (optional) Payload describing a destination
           configuration.
+    :attr str domain_id: (optional) Domain ID of the destination. Returned for
+          custom domain email destinations.
+    :attr str pool_id: (optional) ID of the IP pool assigned to the destination.
+          Returned for custom domain email destinations.
     :attr datetime created_at: (optional) Created time.
     :attr datetime updated_at: Last updated time.
     :attr int subscription_count: Number of subscriptions.
@@ -4550,6 +4966,8 @@ class Destination:
         *,
         collect_failed_events: bool = None,
         config: 'DestinationConfig' = None,
+        domain_id: str = None,
+        pool_id: str = None,
         created_at: datetime = None,
     ) -> None:
         """
@@ -4567,6 +4985,10 @@ class Destination:
                event in Cloud Object Storage bucket.
         :param DestinationConfig config: (optional) Payload describing a
                destination configuration.
+        :param str domain_id: (optional) Domain ID of the destination. Returned for
+               custom domain email destinations.
+        :param str pool_id: (optional) ID of the IP pool assigned to the
+               destination. Returned for custom domain email destinations.
         :param datetime created_at: (optional) Created time.
         """
         self.id = id
@@ -4575,6 +4997,8 @@ class Destination:
         self.type = type
         self.collect_failed_events = collect_failed_events
         self.config = config
+        self.domain_id = domain_id
+        self.pool_id = pool_id
         self.created_at = created_at
         self.updated_at = updated_at
         self.subscription_count = subscription_count
@@ -4604,6 +5028,10 @@ class Destination:
             args['collect_failed_events'] = _dict.get('collect_failed_events')
         if 'config' in _dict:
             args['config'] = DestinationConfig.from_dict(_dict.get('config'))
+        if 'domain_id' in _dict:
+            args['domain_id'] = _dict.get('domain_id')
+        if 'pool_id' in _dict:
+            args['pool_id'] = _dict.get('pool_id')
         if 'created_at' in _dict:
             args['created_at'] = string_to_datetime(_dict.get('created_at'))
         if 'updated_at' in _dict:
@@ -4643,6 +5071,10 @@ class Destination:
                 _dict['config'] = self.config
             else:
                 _dict['config'] = self.config.to_dict()
+        if hasattr(self, 'domain_id') and self.domain_id is not None:
+            _dict['domain_id'] = self.domain_id
+        if hasattr(self, 'pool_id') and self.pool_id is not None:
+            _dict['pool_id'] = self.pool_id
         if hasattr(self, 'created_at') and self.created_at is not None:
             _dict['created_at'] = datetime_to_string(self.created_at)
         if hasattr(self, 'updated_at') and self.updated_at is not None:
@@ -5094,10 +5526,7 @@ class DestinationResponse:
     :attr bool collect_failed_events: (optional) Whether to collect the failed event
           in Cloud Object Storage bucket.
     :attr DestinationConfig config: Payload describing a destination configuration.
-    :attr datetime created_at: Created time.
-    :attr datetime updated_at: (optional) Last updated time.
-    :attr int subscription_count: (optional) Number of subscriptions.
-    :attr List[str] subscription_names: (optional) List of subscriptions.
+    :attr datetime created_at: Last updated time.
     """
 
     def __init__(
@@ -5110,9 +5539,6 @@ class DestinationResponse:
         created_at: datetime,
         *,
         collect_failed_events: bool = None,
-        updated_at: datetime = None,
-        subscription_count: int = None,
-        subscription_names: List[str] = None,
     ) -> None:
         """
         Initialize a DestinationResponse object.
@@ -5123,12 +5549,9 @@ class DestinationResponse:
         :param str type: Destination type.
         :param DestinationConfig config: Payload describing a destination
                configuration.
-        :param datetime created_at: Created time.
+        :param datetime created_at: Last updated time.
         :param bool collect_failed_events: (optional) Whether to collect the failed
                event in Cloud Object Storage bucket.
-        :param datetime updated_at: (optional) Last updated time.
-        :param int subscription_count: (optional) Number of subscriptions.
-        :param List[str] subscription_names: (optional) List of subscriptions.
         """
         self.id = id
         self.name = name
@@ -5137,9 +5560,6 @@ class DestinationResponse:
         self.collect_failed_events = collect_failed_events
         self.config = config
         self.created_at = created_at
-        self.updated_at = updated_at
-        self.subscription_count = subscription_count
-        self.subscription_names = subscription_names
 
     @classmethod
     def from_dict(cls, _dict: Dict) -> 'DestinationResponse':
@@ -5171,12 +5591,6 @@ class DestinationResponse:
             args['created_at'] = string_to_datetime(_dict.get('created_at'))
         else:
             raise ValueError('Required property \'created_at\' not present in DestinationResponse JSON')
-        if 'updated_at' in _dict:
-            args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
-        if 'subscription_count' in _dict:
-            args['subscription_count'] = _dict.get('subscription_count')
-        if 'subscription_names' in _dict:
-            args['subscription_names'] = _dict.get('subscription_names')
         return cls(**args)
 
     @classmethod
@@ -5204,12 +5618,6 @@ class DestinationResponse:
                 _dict['config'] = self.config.to_dict()
         if hasattr(self, 'created_at') and self.created_at is not None:
             _dict['created_at'] = datetime_to_string(self.created_at)
-        if hasattr(self, 'updated_at') and self.updated_at is not None:
-            _dict['updated_at'] = datetime_to_string(self.updated_at)
-        if hasattr(self, 'subscription_count') and self.subscription_count is not None:
-            _dict['subscription_count'] = self.subscription_count
-        if hasattr(self, 'subscription_names') and self.subscription_names is not None:
-            _dict['subscription_names'] = self.subscription_names
         return _dict
 
     def _to_dict(self):
@@ -5566,6 +5974,16 @@ class DomainResponse:
     :attr DomainConfig spf_config: DNS TXT record configuration for domain
           verification.
     :attr str spf_verification: SPF verification status.
+    :attr DomainConfig cname_dkim_config: (optional) DNS TXT record configuration
+          for domain verification.
+    :attr str cname_dkim_verification: (optional) CNAME DKIM verification status.
+    :attr DomainConfig cname_spf_config: (optional) DNS TXT record configuration for
+          domain verification.
+    :attr str cname_spf_verification: (optional) CNAME SPF verification status.
+    :attr str return_path: (optional) Return path of the Domain.
+    :attr str instance_id: (optional) Unique identifier of the Event Notifications
+          instance.
+    :attr str pool_id: (optional) ID of the IP pool assigned to the Domain.
     :attr bool en_auth_verification: Whether the Event Notifications authentication
           verification is complete.
     :attr datetime created_at: Created time.
@@ -5585,6 +6003,13 @@ class DomainResponse:
         created_at: datetime,
         *,
         description: str = None,
+        cname_dkim_config: 'DomainConfig' = None,
+        cname_dkim_verification: str = None,
+        cname_spf_config: 'DomainConfig' = None,
+        cname_spf_verification: str = None,
+        return_path: str = None,
+        instance_id: str = None,
+        pool_id: str = None,
         updated_at: datetime = None,
     ) -> None:
         """
@@ -5602,6 +6027,18 @@ class DomainResponse:
                authentication verification is complete.
         :param datetime created_at: Created time.
         :param str description: (optional) Description of the Domain.
+        :param DomainConfig cname_dkim_config: (optional) DNS TXT record
+               configuration for domain verification.
+        :param str cname_dkim_verification: (optional) CNAME DKIM verification
+               status.
+        :param DomainConfig cname_spf_config: (optional) DNS TXT record
+               configuration for domain verification.
+        :param str cname_spf_verification: (optional) CNAME SPF verification
+               status.
+        :param str return_path: (optional) Return path of the Domain.
+        :param str instance_id: (optional) Unique identifier of the Event
+               Notifications instance.
+        :param str pool_id: (optional) ID of the IP pool assigned to the Domain.
         :param datetime updated_at: (optional) Last updated time. Returned when
                fetching or updating a domain.
         """
@@ -5612,6 +6049,13 @@ class DomainResponse:
         self.dkim_verification = dkim_verification
         self.spf_config = spf_config
         self.spf_verification = spf_verification
+        self.cname_dkim_config = cname_dkim_config
+        self.cname_dkim_verification = cname_dkim_verification
+        self.cname_spf_config = cname_spf_config
+        self.cname_spf_verification = cname_spf_verification
+        self.return_path = return_path
+        self.instance_id = instance_id
+        self.pool_id = pool_id
         self.en_auth_verification = en_auth_verification
         self.created_at = created_at
         self.updated_at = updated_at
@@ -5646,6 +6090,20 @@ class DomainResponse:
             args['spf_verification'] = _dict.get('spf_verification')
         else:
             raise ValueError('Required property \'spf_verification\' not present in DomainResponse JSON')
+        if 'cname_dkim_config' in _dict:
+            args['cname_dkim_config'] = DomainConfig.from_dict(_dict.get('cname_dkim_config'))
+        if 'cname_dkim_verification' in _dict:
+            args['cname_dkim_verification'] = _dict.get('cname_dkim_verification')
+        if 'cname_spf_config' in _dict:
+            args['cname_spf_config'] = DomainConfig.from_dict(_dict.get('cname_spf_config'))
+        if 'cname_spf_verification' in _dict:
+            args['cname_spf_verification'] = _dict.get('cname_spf_verification')
+        if 'return_path' in _dict:
+            args['return_path'] = _dict.get('return_path')
+        if 'instance_id' in _dict:
+            args['instance_id'] = _dict.get('instance_id')
+        if 'pool_id' in _dict:
+            args['pool_id'] = _dict.get('pool_id')
         if 'en_auth_verification' in _dict:
             args['en_auth_verification'] = _dict.get('en_auth_verification')
         else:
@@ -5686,6 +6144,26 @@ class DomainResponse:
                 _dict['spf_config'] = self.spf_config.to_dict()
         if hasattr(self, 'spf_verification') and self.spf_verification is not None:
             _dict['spf_verification'] = self.spf_verification
+        if hasattr(self, 'cname_dkim_config') and self.cname_dkim_config is not None:
+            if isinstance(self.cname_dkim_config, dict):
+                _dict['cname_dkim_config'] = self.cname_dkim_config
+            else:
+                _dict['cname_dkim_config'] = self.cname_dkim_config.to_dict()
+        if hasattr(self, 'cname_dkim_verification') and self.cname_dkim_verification is not None:
+            _dict['cname_dkim_verification'] = self.cname_dkim_verification
+        if hasattr(self, 'cname_spf_config') and self.cname_spf_config is not None:
+            if isinstance(self.cname_spf_config, dict):
+                _dict['cname_spf_config'] = self.cname_spf_config
+            else:
+                _dict['cname_spf_config'] = self.cname_spf_config.to_dict()
+        if hasattr(self, 'cname_spf_verification') and self.cname_spf_verification is not None:
+            _dict['cname_spf_verification'] = self.cname_spf_verification
+        if hasattr(self, 'return_path') and self.return_path is not None:
+            _dict['return_path'] = self.return_path
+        if hasattr(self, 'instance_id') and self.instance_id is not None:
+            _dict['instance_id'] = self.instance_id
+        if hasattr(self, 'pool_id') and self.pool_id is not None:
+            _dict['pool_id'] = self.pool_id
         if hasattr(self, 'en_auth_verification') and self.en_auth_verification is not None:
             _dict['en_auth_verification'] = self.en_auth_verification
         if hasattr(self, 'created_at') and self.created_at is not None:
@@ -6673,6 +7151,313 @@ class Histrogram:
         return self.__dict__ == other.__dict__
 
     def __ne__(self, other: 'Histrogram') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class IPList:
+    """
+    Payload describing a list of dedicated IPs.
+
+    :attr int total_count: Total number of IPs.
+    :attr int offset: Current offset.
+    :attr int limit: Limit to show IPs.
+    :attr List[IPListItem] ips: List of IPs.
+    """
+
+    def __init__(
+        self,
+        total_count: int,
+        offset: int,
+        limit: int,
+        ips: List['IPListItem'],
+    ) -> None:
+        """
+        Initialize a IPList object.
+
+        :param int total_count: Total number of IPs.
+        :param int offset: Current offset.
+        :param int limit: Limit to show IPs.
+        :param List[IPListItem] ips: List of IPs.
+        """
+        self.total_count = total_count
+        self.offset = offset
+        self.limit = limit
+        self.ips = ips
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'IPList':
+        """Initialize a IPList object from a json dictionary."""
+        args = {}
+        if 'total_count' in _dict:
+            args['total_count'] = _dict.get('total_count')
+        else:
+            raise ValueError('Required property \'total_count\' not present in IPList JSON')
+        if 'offset' in _dict:
+            args['offset'] = _dict.get('offset')
+        else:
+            raise ValueError('Required property \'offset\' not present in IPList JSON')
+        if 'limit' in _dict:
+            args['limit'] = _dict.get('limit')
+        else:
+            raise ValueError('Required property \'limit\' not present in IPList JSON')
+        if 'ips' in _dict:
+            args['ips'] = [IPListItem.from_dict(v) for v in _dict.get('ips')]
+        else:
+            raise ValueError('Required property \'ips\' not present in IPList JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a IPList object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'total_count') and self.total_count is not None:
+            _dict['total_count'] = self.total_count
+        if hasattr(self, 'offset') and self.offset is not None:
+            _dict['offset'] = self.offset
+        if hasattr(self, 'limit') and self.limit is not None:
+            _dict['limit'] = self.limit
+        if hasattr(self, 'ips') and self.ips is not None:
+            ips_list = []
+            for v in self.ips:
+                if isinstance(v, dict):
+                    ips_list.append(v)
+                else:
+                    ips_list.append(v.to_dict())
+            _dict['ips'] = ips_list
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this IPList object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'IPList') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'IPList') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class IPListItem:
+    """
+    Dedicated IP object.
+
+    :attr str ip: IP address.
+    :attr str region: Region of the IP.
+    :attr str pool_id: (optional) ID of the IP pool the IP belongs to.
+    :attr str pool_name: (optional) Name of the IP pool the IP belongs to.
+    :attr List[str] destinations: (optional) List of destinations the IP is
+          associated with.
+    :attr datetime created_at: Created time.
+    """
+
+    def __init__(
+        self,
+        ip: str,
+        region: str,
+        created_at: datetime,
+        *,
+        pool_id: str = None,
+        pool_name: str = None,
+        destinations: List[str] = None,
+    ) -> None:
+        """
+        Initialize a IPListItem object.
+
+        :param str ip: IP address.
+        :param str region: Region of the IP.
+        :param datetime created_at: Created time.
+        :param str pool_id: (optional) ID of the IP pool the IP belongs to.
+        :param str pool_name: (optional) Name of the IP pool the IP belongs to.
+        :param List[str] destinations: (optional) List of destinations the IP is
+               associated with.
+        """
+        self.ip = ip
+        self.region = region
+        self.pool_id = pool_id
+        self.pool_name = pool_name
+        self.destinations = destinations
+        self.created_at = created_at
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'IPListItem':
+        """Initialize a IPListItem object from a json dictionary."""
+        args = {}
+        if 'ip' in _dict:
+            args['ip'] = _dict.get('ip')
+        else:
+            raise ValueError('Required property \'ip\' not present in IPListItem JSON')
+        if 'region' in _dict:
+            args['region'] = _dict.get('region')
+        else:
+            raise ValueError('Required property \'region\' not present in IPListItem JSON')
+        if 'pool_id' in _dict:
+            args['pool_id'] = _dict.get('pool_id')
+        if 'pool_name' in _dict:
+            args['pool_name'] = _dict.get('pool_name')
+        if 'destinations' in _dict:
+            args['destinations'] = _dict.get('destinations')
+        if 'created_at' in _dict:
+            args['created_at'] = string_to_datetime(_dict.get('created_at'))
+        else:
+            raise ValueError('Required property \'created_at\' not present in IPListItem JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a IPListItem object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'ip') and self.ip is not None:
+            _dict['ip'] = self.ip
+        if hasattr(self, 'region') and self.region is not None:
+            _dict['region'] = self.region
+        if hasattr(self, 'pool_id') and self.pool_id is not None:
+            _dict['pool_id'] = self.pool_id
+        if hasattr(self, 'pool_name') and self.pool_name is not None:
+            _dict['pool_name'] = self.pool_name
+        if hasattr(self, 'destinations') and self.destinations is not None:
+            _dict['destinations'] = self.destinations
+        if hasattr(self, 'created_at') and self.created_at is not None:
+            _dict['created_at'] = datetime_to_string(self.created_at)
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this IPListItem object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'IPListItem') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'IPListItem') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class IPResponse:
+    """
+    Dedicated IP object returned after an update.
+
+    :attr str ip: IP address.
+    :attr str region: Region of the IP.
+    :attr str pool_id: (optional) ID of the IP pool the IP belongs to.
+    :attr str pool_name: (optional) Name of the IP pool the IP belongs to.
+    :attr List[str] destinations: (optional) List of destinations the IP is
+          associated with.
+    :attr datetime updated_at: Last updated time.
+    """
+
+    def __init__(
+        self,
+        ip: str,
+        region: str,
+        updated_at: datetime,
+        *,
+        pool_id: str = None,
+        pool_name: str = None,
+        destinations: List[str] = None,
+    ) -> None:
+        """
+        Initialize a IPResponse object.
+
+        :param str ip: IP address.
+        :param str region: Region of the IP.
+        :param datetime updated_at: Last updated time.
+        :param str pool_id: (optional) ID of the IP pool the IP belongs to.
+        :param str pool_name: (optional) Name of the IP pool the IP belongs to.
+        :param List[str] destinations: (optional) List of destinations the IP is
+               associated with.
+        """
+        self.ip = ip
+        self.region = region
+        self.pool_id = pool_id
+        self.pool_name = pool_name
+        self.destinations = destinations
+        self.updated_at = updated_at
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'IPResponse':
+        """Initialize a IPResponse object from a json dictionary."""
+        args = {}
+        if 'ip' in _dict:
+            args['ip'] = _dict.get('ip')
+        else:
+            raise ValueError('Required property \'ip\' not present in IPResponse JSON')
+        if 'region' in _dict:
+            args['region'] = _dict.get('region')
+        else:
+            raise ValueError('Required property \'region\' not present in IPResponse JSON')
+        if 'pool_id' in _dict:
+            args['pool_id'] = _dict.get('pool_id')
+        if 'pool_name' in _dict:
+            args['pool_name'] = _dict.get('pool_name')
+        if 'destinations' in _dict:
+            args['destinations'] = _dict.get('destinations')
+        if 'updated_at' in _dict:
+            args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
+        else:
+            raise ValueError('Required property \'updated_at\' not present in IPResponse JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a IPResponse object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'ip') and self.ip is not None:
+            _dict['ip'] = self.ip
+        if hasattr(self, 'region') and self.region is not None:
+            _dict['region'] = self.region
+        if hasattr(self, 'pool_id') and self.pool_id is not None:
+            _dict['pool_id'] = self.pool_id
+        if hasattr(self, 'pool_name') and self.pool_name is not None:
+            _dict['pool_name'] = self.pool_name
+        if hasattr(self, 'destinations') and self.destinations is not None:
+            _dict['destinations'] = self.destinations
+        if hasattr(self, 'updated_at') and self.updated_at is not None:
+            _dict['updated_at'] = datetime_to_string(self.updated_at)
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this IPResponse object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'IPResponse') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'IPResponse') -> bool:
         """Return `true` when self and other are not equal, false otherwise."""
         return not self == other
 
@@ -8411,6 +9196,339 @@ class PageHrefResponse:
         return not self == other
 
 
+class PoolList:
+    """
+    Payload describing a list of IP pools.
+
+    :attr int total_count: Total number of IP pools.
+    :attr int offset: Current offset.
+    :attr int limit: Limit to show IP pools.
+    :attr List[PoolResponse] pools: List of IP pools.
+    """
+
+    def __init__(
+        self,
+        total_count: int,
+        offset: int,
+        limit: int,
+        pools: List['PoolResponse'],
+    ) -> None:
+        """
+        Initialize a PoolList object.
+
+        :param int total_count: Total number of IP pools.
+        :param int offset: Current offset.
+        :param int limit: Limit to show IP pools.
+        :param List[PoolResponse] pools: List of IP pools.
+        """
+        self.total_count = total_count
+        self.offset = offset
+        self.limit = limit
+        self.pools = pools
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'PoolList':
+        """Initialize a PoolList object from a json dictionary."""
+        args = {}
+        if 'total_count' in _dict:
+            args['total_count'] = _dict.get('total_count')
+        else:
+            raise ValueError('Required property \'total_count\' not present in PoolList JSON')
+        if 'offset' in _dict:
+            args['offset'] = _dict.get('offset')
+        else:
+            raise ValueError('Required property \'offset\' not present in PoolList JSON')
+        if 'limit' in _dict:
+            args['limit'] = _dict.get('limit')
+        else:
+            raise ValueError('Required property \'limit\' not present in PoolList JSON')
+        if 'pools' in _dict:
+            args['pools'] = [PoolResponse.from_dict(v) for v in _dict.get('pools')]
+        else:
+            raise ValueError('Required property \'pools\' not present in PoolList JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a PoolList object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'total_count') and self.total_count is not None:
+            _dict['total_count'] = self.total_count
+        if hasattr(self, 'offset') and self.offset is not None:
+            _dict['offset'] = self.offset
+        if hasattr(self, 'limit') and self.limit is not None:
+            _dict['limit'] = self.limit
+        if hasattr(self, 'pools') and self.pools is not None:
+            pools_list = []
+            for v in self.pools:
+                if isinstance(v, dict):
+                    pools_list.append(v)
+                else:
+                    pools_list.append(v.to_dict())
+            _dict['pools'] = pools_list
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this PoolList object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'PoolList') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'PoolList') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class PoolResponse:
+    """
+    IP pool object.
+
+    :attr str id: Autogenerated IP pool ID.
+    :attr str name: Name of the IP pool.
+    :attr str description: (optional) Description of the IP pool.
+    :attr List[str] destinations: (optional) List of destinations associated with
+          the IP pool.
+    :attr List[str] ips: (optional) List of IPs in the IP pool.
+    :attr List[str] tags: (optional) List of tags associated with the IP pool.
+    :attr datetime created_at: Created time.
+    :attr datetime updated_at: Last updated time.
+    """
+
+    def __init__(
+        self,
+        id: str,
+        name: str,
+        created_at: datetime,
+        updated_at: datetime,
+        *,
+        description: str = None,
+        destinations: List[str] = None,
+        ips: List[str] = None,
+        tags: List[str] = None,
+    ) -> None:
+        """
+        Initialize a PoolResponse object.
+
+        :param str id: Autogenerated IP pool ID.
+        :param str name: Name of the IP pool.
+        :param datetime created_at: Created time.
+        :param datetime updated_at: Last updated time.
+        :param str description: (optional) Description of the IP pool.
+        :param List[str] destinations: (optional) List of destinations associated
+               with the IP pool.
+        :param List[str] ips: (optional) List of IPs in the IP pool.
+        :param List[str] tags: (optional) List of tags associated with the IP pool.
+        """
+        self.id = id
+        self.name = name
+        self.description = description
+        self.destinations = destinations
+        self.ips = ips
+        self.tags = tags
+        self.created_at = created_at
+        self.updated_at = updated_at
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'PoolResponse':
+        """Initialize a PoolResponse object from a json dictionary."""
+        args = {}
+        if 'id' in _dict:
+            args['id'] = _dict.get('id')
+        else:
+            raise ValueError('Required property \'id\' not present in PoolResponse JSON')
+        if 'name' in _dict:
+            args['name'] = _dict.get('name')
+        else:
+            raise ValueError('Required property \'name\' not present in PoolResponse JSON')
+        if 'description' in _dict:
+            args['description'] = _dict.get('description')
+        if 'destinations' in _dict:
+            args['destinations'] = _dict.get('destinations')
+        if 'ips' in _dict:
+            args['ips'] = _dict.get('ips')
+        if 'tags' in _dict:
+            args['tags'] = _dict.get('tags')
+        if 'created_at' in _dict:
+            args['created_at'] = string_to_datetime(_dict.get('created_at'))
+        else:
+            raise ValueError('Required property \'created_at\' not present in PoolResponse JSON')
+        if 'updated_at' in _dict:
+            args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
+        else:
+            raise ValueError('Required property \'updated_at\' not present in PoolResponse JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a PoolResponse object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'id') and self.id is not None:
+            _dict['id'] = self.id
+        if hasattr(self, 'name') and self.name is not None:
+            _dict['name'] = self.name
+        if hasattr(self, 'description') and self.description is not None:
+            _dict['description'] = self.description
+        if hasattr(self, 'destinations') and self.destinations is not None:
+            _dict['destinations'] = self.destinations
+        if hasattr(self, 'ips') and self.ips is not None:
+            _dict['ips'] = self.ips
+        if hasattr(self, 'tags') and self.tags is not None:
+            _dict['tags'] = self.tags
+        if hasattr(self, 'created_at') and self.created_at is not None:
+            _dict['created_at'] = datetime_to_string(self.created_at)
+        if hasattr(self, 'updated_at') and self.updated_at is not None:
+            _dict['updated_at'] = datetime_to_string(self.updated_at)
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this PoolResponse object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'PoolResponse') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'PoolResponse') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
+class PoolUpdateResponse:
+    """
+    IP pool object returned after an update.
+
+    :attr str id: IP pool ID.
+    :attr str name: Name of the IP pool.
+    :attr str description: (optional) Description of the IP pool.
+    :attr List[str] destinations: (optional) List of destinations associated with
+          the IP pool.
+    :attr List[str] ips: (optional) List of IPs in the IP pool.
+    :attr List[str] tags: (optional) List of tags associated with the IP pool.
+    :attr datetime updated_at: Last updated time.
+    """
+
+    def __init__(
+        self,
+        id: str,
+        name: str,
+        updated_at: datetime,
+        *,
+        description: str = None,
+        destinations: List[str] = None,
+        ips: List[str] = None,
+        tags: List[str] = None,
+    ) -> None:
+        """
+        Initialize a PoolUpdateResponse object.
+
+        :param str id: IP pool ID.
+        :param str name: Name of the IP pool.
+        :param datetime updated_at: Last updated time.
+        :param str description: (optional) Description of the IP pool.
+        :param List[str] destinations: (optional) List of destinations associated
+               with the IP pool.
+        :param List[str] ips: (optional) List of IPs in the IP pool.
+        :param List[str] tags: (optional) List of tags associated with the IP pool.
+        """
+        self.id = id
+        self.name = name
+        self.description = description
+        self.destinations = destinations
+        self.ips = ips
+        self.tags = tags
+        self.updated_at = updated_at
+
+    @classmethod
+    def from_dict(cls, _dict: Dict) -> 'PoolUpdateResponse':
+        """Initialize a PoolUpdateResponse object from a json dictionary."""
+        args = {}
+        if 'id' in _dict:
+            args['id'] = _dict.get('id')
+        else:
+            raise ValueError('Required property \'id\' not present in PoolUpdateResponse JSON')
+        if 'name' in _dict:
+            args['name'] = _dict.get('name')
+        else:
+            raise ValueError('Required property \'name\' not present in PoolUpdateResponse JSON')
+        if 'description' in _dict:
+            args['description'] = _dict.get('description')
+        if 'destinations' in _dict:
+            args['destinations'] = _dict.get('destinations')
+        if 'ips' in _dict:
+            args['ips'] = _dict.get('ips')
+        if 'tags' in _dict:
+            args['tags'] = _dict.get('tags')
+        if 'updated_at' in _dict:
+            args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
+        else:
+            raise ValueError('Required property \'updated_at\' not present in PoolUpdateResponse JSON')
+        return cls(**args)
+
+    @classmethod
+    def _from_dict(cls, _dict):
+        """Initialize a PoolUpdateResponse object from a json dictionary."""
+        return cls.from_dict(_dict)
+
+    def to_dict(self) -> Dict:
+        """Return a json dictionary representing this model."""
+        _dict = {}
+        if hasattr(self, 'id') and self.id is not None:
+            _dict['id'] = self.id
+        if hasattr(self, 'name') and self.name is not None:
+            _dict['name'] = self.name
+        if hasattr(self, 'description') and self.description is not None:
+            _dict['description'] = self.description
+        if hasattr(self, 'destinations') and self.destinations is not None:
+            _dict['destinations'] = self.destinations
+        if hasattr(self, 'ips') and self.ips is not None:
+            _dict['ips'] = self.ips
+        if hasattr(self, 'tags') and self.tags is not None:
+            _dict['tags'] = self.tags
+        if hasattr(self, 'updated_at') and self.updated_at is not None:
+            _dict['updated_at'] = datetime_to_string(self.updated_at)
+        return _dict
+
+    def _to_dict(self):
+        """Return a json dictionary representing this model."""
+        return self.to_dict()
+
+    def __str__(self) -> str:
+        """Return a `str` version of this PoolUpdateResponse object."""
+        return json.dumps(self.to_dict(), indent=2)
+
+    def __eq__(self, other: 'PoolUpdateResponse') -> bool:
+        """Return `true` when self and other are equal, false otherwise."""
+        if not isinstance(other, self.__class__):
+            return False
+        return self.__dict__ == other.__dict__
+
+    def __ne__(self, other: 'PoolUpdateResponse') -> bool:
+        """Return `true` when self and other are not equal, false otherwise."""
+        return not self == other
+
+
 class PredefinedTemplate:
     """
     Predefined Template object.
@@ -9279,6 +10397,8 @@ class SMTPConfiguration:
     :attr str domain_id: (optional) Domain ID from the Domains API. Not returned for
           SMTP configurations created before domain IDs were introduced.
     :attr SMTPConfig config: Payload describing a SMTP configuration.
+    :attr str pool_id: (optional) ID of the IP pool assigned to the SMTP
+          configuration.
     :attr datetime updated_at: Created time.
     """
 
@@ -9292,6 +10412,7 @@ class SMTPConfiguration:
         *,
         description: str = None,
         domain_id: str = None,
+        pool_id: str = None,
     ) -> None:
         """
         Initialize a SMTPConfiguration object.
@@ -9304,6 +10425,8 @@ class SMTPConfiguration:
         :param str description: (optional) SMTP description.
         :param str domain_id: (optional) Domain ID from the Domains API. Not
                returned for SMTP configurations created before domain IDs were introduced.
+        :param str pool_id: (optional) ID of the IP pool assigned to the SMTP
+               configuration.
         """
         self.id = id
         self.name = name
@@ -9311,6 +10434,7 @@ class SMTPConfiguration:
         self.domain = domain
         self.domain_id = domain_id
         self.config = config
+        self.pool_id = pool_id
         self.updated_at = updated_at
 
     @classmethod
@@ -9337,6 +10461,8 @@ class SMTPConfiguration:
             args['config'] = SMTPConfig.from_dict(_dict.get('config'))
         else:
             raise ValueError('Required property \'config\' not present in SMTPConfiguration JSON')
+        if 'pool_id' in _dict:
+            args['pool_id'] = _dict.get('pool_id')
         if 'updated_at' in _dict:
             args['updated_at'] = string_to_datetime(_dict.get('updated_at'))
         else:
@@ -9366,6 +10492,8 @@ class SMTPConfiguration:
                 _dict['config'] = self.config
             else:
                 _dict['config'] = self.config.to_dict()
+        if hasattr(self, 'pool_id') and self.pool_id is not None:
+            _dict['pool_id'] = self.pool_id
         if hasattr(self, 'updated_at') and self.updated_at is not None:
             _dict['updated_at'] = datetime_to_string(self.updated_at)
         return _dict

@@ -3159,7 +3159,7 @@ class TestCreateDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.POST,
             url,
@@ -3258,7 +3258,7 @@ class TestCreateDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.POST,
             url,
@@ -3300,7 +3300,7 @@ class TestCreateDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.POST,
             url,
@@ -3551,7 +3551,7 @@ class TestGetDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "domain_id": "domain_id", "pool_id": "pool_id", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
         responses.add(
             responses.GET,
             url,
@@ -3591,7 +3591,7 @@ class TestGetDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "domain_id": "domain_id", "pool_id": "pool_id", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
         responses.add(
             responses.GET,
             url,
@@ -3636,7 +3636,7 @@ class TestUpdateDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "domain_id": "domain_id", "pool_id": "pool_id", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
         responses.add(
             responses.PATCH,
             url,
@@ -3689,6 +3689,7 @@ class TestUpdateDestination:
         icon_128x128_content_type = 'testString'
         icon_128x128_2x = io.BytesIO(b'This is a mock file.').getvalue()
         icon_128x128_2x_content_type = 'testString'
+        pool_id = 'testString'
 
         # Invoke method
         response = _service.update_destination(
@@ -3712,6 +3713,7 @@ class TestUpdateDestination:
             icon_128x128_content_type=icon_128x128_content_type,
             icon_128x128_2x=icon_128x128_2x,
             icon_128x128_2x_content_type=icon_128x128_2x_content_type,
+            pool_id=pool_id,
             headers={},
         )
 
@@ -3735,7 +3737,7 @@ class TestUpdateDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "domain_id": "domain_id", "pool_id": "pool_id", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
         responses.add(
             responses.PATCH,
             url,
@@ -3775,7 +3777,7 @@ class TestUpdateDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "domain_id": "domain_id", "pool_id": "pool_id", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
         responses.add(
             responses.PATCH,
             url,
@@ -4069,7 +4071,7 @@ class TestUpdateEmailSandboxDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations/testString/upgrade')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.PATCH,
             url,
@@ -4114,7 +4116,7 @@ class TestUpdateEmailSandboxDestination:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/destinations/testString/upgrade')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["subscription_names"]}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "domain", "domain_id": "domain_id", "dkim": {"public_key": "public_key", "selector": "selector", "verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.PATCH,
             url,
@@ -6083,7 +6085,7 @@ class TestListSmtpConfigurations:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/smtp/config')
-        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "smtp_configurations": [{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}], "first": {"href": "href"}, "previous": {"href": "href"}, "next": {"href": "href"}}'
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "smtp_configurations": [{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "pool_id": "pool_id", "updated_at": "2019-01-01T12:00:00.000Z"}], "first": {"href": "href"}, "previous": {"href": "href"}, "next": {"href": "href"}}'
         responses.add(
             responses.GET,
             url,
@@ -6133,7 +6135,7 @@ class TestListSmtpConfigurations:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/smtp/config')
-        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "smtp_configurations": [{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}], "first": {"href": "href"}, "previous": {"href": "href"}, "next": {"href": "href"}}'
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "smtp_configurations": [{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "pool_id": "pool_id", "updated_at": "2019-01-01T12:00:00.000Z"}], "first": {"href": "href"}, "previous": {"href": "href"}, "next": {"href": "href"}}'
         responses.add(
             responses.GET,
             url,
@@ -6171,7 +6173,7 @@ class TestListSmtpConfigurations:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/smtp/config')
-        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "smtp_configurations": [{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}], "first": {"href": "href"}, "previous": {"href": "href"}, "next": {"href": "href"}}'
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "smtp_configurations": [{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "pool_id": "pool_id", "updated_at": "2019-01-01T12:00:00.000Z"}], "first": {"href": "href"}, "previous": {"href": "href"}, "next": {"href": "href"}}'
         responses.add(
             responses.GET,
             url,
@@ -6208,8 +6210,8 @@ class TestListSmtpConfigurations:
         """
         # Set up a two-page mock response
         url = preprocess_url('/v1/instances/testString/smtp/config')
-        mock_response1 = '{"next":{"href":"https://myhost.com/somePath?offset=1"},"total_count":2,"limit":1,"smtp_configurations":[{"id":"id","name":"name","description":"description","domain":"domain","domain_id":"domain_id","config":{"dkim":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"},"en_authorization":{"verification":"verification"},"spf":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"}},"updated_at":"2019-01-01T12:00:00.000Z"}]}'
-        mock_response2 = '{"total_count":2,"limit":1,"smtp_configurations":[{"id":"id","name":"name","description":"description","domain":"domain","domain_id":"domain_id","config":{"dkim":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"},"en_authorization":{"verification":"verification"},"spf":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"}},"updated_at":"2019-01-01T12:00:00.000Z"}]}'
+        mock_response1 = '{"next":{"href":"https://myhost.com/somePath?offset=1"},"total_count":2,"limit":1,"smtp_configurations":[{"id":"id","name":"name","description":"description","domain":"domain","domain_id":"domain_id","config":{"dkim":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"},"en_authorization":{"verification":"verification"},"spf":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"}},"pool_id":"pool_id","updated_at":"2019-01-01T12:00:00.000Z"}]}'
+        mock_response2 = '{"total_count":2,"limit":1,"smtp_configurations":[{"id":"id","name":"name","description":"description","domain":"domain","domain_id":"domain_id","config":{"dkim":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"},"en_authorization":{"verification":"verification"},"spf":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"}},"pool_id":"pool_id","updated_at":"2019-01-01T12:00:00.000Z"}]}'
         responses.add(
             responses.GET,
             url,
@@ -6246,8 +6248,8 @@ class TestListSmtpConfigurations:
         """
         # Set up a two-page mock response
         url = preprocess_url('/v1/instances/testString/smtp/config')
-        mock_response1 = '{"next":{"href":"https://myhost.com/somePath?offset=1"},"total_count":2,"limit":1,"smtp_configurations":[{"id":"id","name":"name","description":"description","domain":"domain","domain_id":"domain_id","config":{"dkim":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"},"en_authorization":{"verification":"verification"},"spf":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"}},"updated_at":"2019-01-01T12:00:00.000Z"}]}'
-        mock_response2 = '{"total_count":2,"limit":1,"smtp_configurations":[{"id":"id","name":"name","description":"description","domain":"domain","domain_id":"domain_id","config":{"dkim":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"},"en_authorization":{"verification":"verification"},"spf":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"}},"updated_at":"2019-01-01T12:00:00.000Z"}]}'
+        mock_response1 = '{"next":{"href":"https://myhost.com/somePath?offset=1"},"total_count":2,"limit":1,"smtp_configurations":[{"id":"id","name":"name","description":"description","domain":"domain","domain_id":"domain_id","config":{"dkim":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"},"en_authorization":{"verification":"verification"},"spf":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"}},"pool_id":"pool_id","updated_at":"2019-01-01T12:00:00.000Z"}]}'
+        mock_response2 = '{"total_count":2,"limit":1,"smtp_configurations":[{"id":"id","name":"name","description":"description","domain":"domain","domain_id":"domain_id","config":{"dkim":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"},"en_authorization":{"verification":"verification"},"spf":{"txt_name":"txt_name","txt_value":"txt_value","verification":"verification"}},"pool_id":"pool_id","updated_at":"2019-01-01T12:00:00.000Z"}]}'
         responses.add(
             responses.GET,
             url,
@@ -6635,7 +6637,7 @@ class TestGetSmtpConfiguration:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/smtp/config/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "pool_id": "pool_id", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.GET,
             url,
@@ -6675,7 +6677,7 @@ class TestGetSmtpConfiguration:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/smtp/config/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "pool_id": "pool_id", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.GET,
             url,
@@ -6720,7 +6722,7 @@ class TestUpdateSmtpConfiguration:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/smtp/config/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "pool_id": "pool_id", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.PATCH,
             url,
@@ -6734,6 +6736,7 @@ class TestUpdateSmtpConfiguration:
         id = 'testString'
         name = 'testString'
         description = 'testString'
+        pool_id = 'testString'
 
         # Invoke method
         response = _service.update_smtp_configuration(
@@ -6741,6 +6744,7 @@ class TestUpdateSmtpConfiguration:
             id,
             name=name,
             description=description,
+            pool_id=pool_id,
             headers={},
         )
 
@@ -6751,6 +6755,7 @@ class TestUpdateSmtpConfiguration:
         req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
         assert req_body['name'] == 'testString'
         assert req_body['description'] == 'testString'
+        assert req_body['pool_id'] == 'testString'
 
     def test_update_smtp_configuration_all_params_with_retries(self):
         # Enable retries and run test_update_smtp_configuration_all_params.
@@ -6768,7 +6773,7 @@ class TestUpdateSmtpConfiguration:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/smtp/config/testString')
-        mock_response = '{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "name": "name", "description": "description", "domain": "domain", "domain_id": "domain_id", "config": {"dkim": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}, "en_authorization": {"verification": "verification"}, "spf": {"txt_name": "txt_name", "txt_value": "txt_value", "verification": "verification"}}, "pool_id": "pool_id", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.PATCH,
             url,
@@ -6782,6 +6787,7 @@ class TestUpdateSmtpConfiguration:
         id = 'testString'
         name = 'testString'
         description = 'testString'
+        pool_id = 'testString'
 
         # Pass in all but one required param and check for a ValueError
         req_param_dict = {
@@ -7502,7 +7508,7 @@ class TestCreateDomain:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/domains')
-        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "cname_dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_dkim_verification": "cname_dkim_verification", "cname_spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_spf_verification": "cname_spf_verification", "return_path": "return_path", "instance_id": "instance_id", "pool_id": "pool_id", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.POST,
             url,
@@ -7548,7 +7554,7 @@ class TestCreateDomain:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/domains')
-        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "cname_dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_dkim_verification": "cname_dkim_verification", "cname_spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_spf_verification": "cname_spf_verification", "return_path": "return_path", "instance_id": "instance_id", "pool_id": "pool_id", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.POST,
             url,
@@ -7725,7 +7731,7 @@ class TestGetDomain:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/domains/testString')
-        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "cname_dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_dkim_verification": "cname_dkim_verification", "cname_spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_spf_verification": "cname_spf_verification", "return_path": "return_path", "instance_id": "instance_id", "pool_id": "pool_id", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.GET,
             url,
@@ -7765,7 +7771,7 @@ class TestGetDomain:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/domains/testString')
-        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "cname_dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_dkim_verification": "cname_dkim_verification", "cname_spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_spf_verification": "cname_spf_verification", "return_path": "return_path", "instance_id": "instance_id", "pool_id": "pool_id", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.GET,
             url,
@@ -7889,7 +7895,7 @@ class TestUpdateDomain:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/domains/testString')
-        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "cname_dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_dkim_verification": "cname_dkim_verification", "cname_spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_spf_verification": "cname_spf_verification", "return_path": "return_path", "instance_id": "instance_id", "pool_id": "pool_id", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.PATCH,
             url,
@@ -7902,12 +7908,14 @@ class TestUpdateDomain:
         instance_id = 'testString'
         id = 'testString'
         description = 'testString'
+        pool_id = 'testString'
 
         # Invoke method
         response = _service.update_domain(
             instance_id,
             id,
-            description,
+            description=description,
+            pool_id=pool_id,
             headers={},
         )
 
@@ -7917,6 +7925,7 @@ class TestUpdateDomain:
         # Validate body params
         req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
         assert req_body['description'] == 'testString'
+        assert req_body['pool_id'] == 'testString'
 
     def test_update_domain_all_params_with_retries(self):
         # Enable retries and run test_update_domain_all_params.
@@ -7934,7 +7943,7 @@ class TestUpdateDomain:
         """
         # Set up mock
         url = preprocess_url('/v1/instances/testString/domains/testString')
-        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
+        mock_response = '{"id": "id", "domain": "domain", "description": "description", "dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "dkim_verification": "dkim_verification", "spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "spf_verification": "spf_verification", "cname_dkim_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_dkim_verification": "cname_dkim_verification", "cname_spf_config": {"txt_name": "txt_name", "txt_value": "txt_value"}, "cname_spf_verification": "cname_spf_verification", "return_path": "return_path", "instance_id": "instance_id", "pool_id": "pool_id", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
         responses.add(
             responses.PATCH,
             url,
@@ -7947,12 +7956,12 @@ class TestUpdateDomain:
         instance_id = 'testString'
         id = 'testString'
         description = 'testString'
+        pool_id = 'testString'
 
         # Pass in all but one required param and check for a ValueError
         req_param_dict = {
             "instance_id": instance_id,
             "id": id,
-            "description": description,
         }
         for param in req_param_dict.keys():
             req_copy = {key: val if key is not param else None for (key, val) in req_param_dict.items()}
@@ -8057,6 +8066,848 @@ class TestVerifyDomain:
 # endregion
 ##############################################################################
 # End of Service: Domains
+##############################################################################
+
+##############################################################################
+# Start of Service: IPs
+##############################################################################
+# region
+
+
+class TestNewInstance:
+    """
+    Test Class for new_instance
+    """
+
+    def test_new_instance(self):
+        """
+        new_instance()
+        """
+        os.environ['TEST_SERVICE_AUTH_TYPE'] = 'noAuth'
+
+        service = EventNotificationsV1.new_instance(
+            service_name='TEST_SERVICE',
+        )
+
+        assert service is not None
+        assert isinstance(service, EventNotificationsV1)
+
+    def test_new_instance_without_authenticator(self):
+        """
+        new_instance_without_authenticator()
+        """
+        with pytest.raises(ValueError, match='authenticator must be provided'):
+            service = EventNotificationsV1.new_instance(
+                service_name='TEST_SERVICE_NOT_FOUND',
+            )
+
+
+class TestCreateIps:
+    """
+    Test Class for create_ips
+    """
+
+    @responses.activate
+    def test_create_ips_all_params(self):
+        """
+        create_ips()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips')
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "ips": [{"ip": "ip", "region": "region", "pool_id": "pool_id", "pool_name": "pool_name", "destinations": ["destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}'
+        responses.add(
+            responses.POST,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=201,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        count = 1
+        pool_id = 'testString'
+
+        # Invoke method
+        response = _service.create_ips(
+            instance_id,
+            count,
+            pool_id=pool_id,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 201
+        # Validate body params
+        req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
+        assert req_body['count'] == 1
+        assert req_body['pool_id'] == 'testString'
+
+    def test_create_ips_all_params_with_retries(self):
+        # Enable retries and run test_create_ips_all_params.
+        _service.enable_retries()
+        self.test_create_ips_all_params()
+
+        # Disable retries and run test_create_ips_all_params.
+        _service.disable_retries()
+        self.test_create_ips_all_params()
+
+    @responses.activate
+    def test_create_ips_value_error(self):
+        """
+        test_create_ips_value_error()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips')
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "ips": [{"ip": "ip", "region": "region", "pool_id": "pool_id", "pool_name": "pool_name", "destinations": ["destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}'
+        responses.add(
+            responses.POST,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=201,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        count = 1
+        pool_id = 'testString'
+
+        # Pass in all but one required param and check for a ValueError
+        req_param_dict = {
+            "instance_id": instance_id,
+            "count": count,
+        }
+        for param in req_param_dict.keys():
+            req_copy = {key: val if key is not param else None for (key, val) in req_param_dict.items()}
+            with pytest.raises(ValueError):
+                _service.create_ips(**req_copy)
+
+    def test_create_ips_value_error_with_retries(self):
+        # Enable retries and run test_create_ips_value_error.
+        _service.enable_retries()
+        self.test_create_ips_value_error()
+
+        # Disable retries and run test_create_ips_value_error.
+        _service.disable_retries()
+        self.test_create_ips_value_error()
+
+    @responses.activate
+    def test_create_ips_with_pool_id_2(self):
+        """
+        test_create_ips_with_pool_id_2()
+        Create IPs with pool_id (second variant, count=1).
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips')
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "ips": [{"ip": "ip", "region": "region", "pool_id": "pool_id", "pool_name": "pool_name", "destinations": ["destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}'
+        responses.add(
+            responses.POST,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=201,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        count = 1
+        pool_id = 'testString'
+
+        # Invoke method
+        response = _service.create_ips(
+            instance_id,
+            count,
+            pool_id=pool_id,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 201
+        # Validate body params
+        req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
+        assert req_body['count'] == 1
+        assert req_body['pool_id'] == 'testString'
+
+    def test_create_ips_with_pool_id_2_with_retries(self):
+        # Enable retries and run test_create_ips_with_pool_id_2.
+        _service.enable_retries()
+        self.test_create_ips_with_pool_id_2()
+
+        # Disable retries and run test_create_ips_with_pool_id_2.
+        _service.disable_retries()
+        self.test_create_ips_with_pool_id_2()
+
+    @responses.activate
+    def test_create_ips_with_pool_id_3(self):
+        """
+        test_create_ips_with_pool_id_3()
+        Create IPs with pool_id (third variant, count=1).
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips')
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "ips": [{"ip": "ip", "region": "region", "pool_id": "pool_id", "pool_name": "pool_name", "destinations": ["destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}'
+        responses.add(
+            responses.POST,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=201,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        count = 1
+        pool_id = 'testString'
+
+        # Invoke method
+        response = _service.create_ips(
+            instance_id,
+            count,
+            pool_id=pool_id,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 201
+        # Validate body params
+        req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
+        assert req_body['count'] == 1
+        assert req_body['pool_id'] == 'testString'
+
+    def test_create_ips_with_pool_id_3_with_retries(self):
+        # Enable retries and run test_create_ips_with_pool_id_3.
+        _service.enable_retries()
+        self.test_create_ips_with_pool_id_3()
+
+        # Disable retries and run test_create_ips_with_pool_id_3.
+        _service.disable_retries()
+        self.test_create_ips_with_pool_id_3()
+
+
+class TestListIps:
+    """
+    Test Class for list_ips
+    """
+
+    @responses.activate
+    def test_list_ips_all_params(self):
+        """
+        list_ips()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips')
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "ips": [{"ip": "ip", "region": "region", "pool_id": "pool_id", "pool_name": "pool_name", "destinations": ["destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}'
+        responses.add(
+            responses.GET,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+
+        # Invoke method
+        response = _service.list_ips(
+            instance_id,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 200
+
+    def test_list_ips_all_params_with_retries(self):
+        # Enable retries and run test_list_ips_all_params.
+        _service.enable_retries()
+        self.test_list_ips_all_params()
+
+        # Disable retries and run test_list_ips_all_params.
+        _service.disable_retries()
+        self.test_list_ips_all_params()
+
+    @responses.activate
+    def test_list_ips_value_error(self):
+        """
+        test_list_ips_value_error()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips')
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "ips": [{"ip": "ip", "region": "region", "pool_id": "pool_id", "pool_name": "pool_name", "destinations": ["destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}'
+        responses.add(
+            responses.GET,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+
+        # Pass in all but one required param and check for a ValueError
+        req_param_dict = {
+            "instance_id": instance_id,
+        }
+        for param in req_param_dict.keys():
+            req_copy = {key: val if key is not param else None for (key, val) in req_param_dict.items()}
+            with pytest.raises(ValueError):
+                _service.list_ips(**req_copy)
+
+    def test_list_ips_value_error_with_retries(self):
+        # Enable retries and run test_list_ips_value_error.
+        _service.enable_retries()
+        self.test_list_ips_value_error()
+
+        # Disable retries and run test_list_ips_value_error.
+        _service.disable_retries()
+        self.test_list_ips_value_error()
+
+
+class TestUpdateIp:
+    """
+    Test Class for update_ip
+    """
+
+    @responses.activate
+    def test_update_ip_all_params(self):
+        """
+        update_ip()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips/testString')
+        mock_response = '{"ip": "ip", "region": "region", "pool_id": "pool_id", "pool_name": "pool_name", "destinations": ["destinations"], "updated_at": "2019-01-01T12:00:00.000Z"}'
+        responses.add(
+            responses.PATCH,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        ip = 'testString'
+        pool_id = 'testString'
+
+        # Invoke method
+        response = _service.update_ip(
+            instance_id,
+            ip,
+            pool_id,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 200
+        # Validate body params
+        req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
+        assert req_body['pool_id'] == 'testString'
+
+    def test_update_ip_all_params_with_retries(self):
+        # Enable retries and run test_update_ip_all_params.
+        _service.enable_retries()
+        self.test_update_ip_all_params()
+
+        # Disable retries and run test_update_ip_all_params.
+        _service.disable_retries()
+        self.test_update_ip_all_params()
+
+    @responses.activate
+    def test_update_ip_value_error(self):
+        """
+        test_update_ip_value_error()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips/testString')
+        mock_response = '{"ip": "ip", "region": "region", "pool_id": "pool_id", "pool_name": "pool_name", "destinations": ["destinations"], "updated_at": "2019-01-01T12:00:00.000Z"}'
+        responses.add(
+            responses.PATCH,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        ip = 'testString'
+        pool_id = 'testString'
+
+        # Pass in all but one required param and check for a ValueError
+        req_param_dict = {
+            "instance_id": instance_id,
+            "ip": ip,
+            "pool_id": pool_id,
+        }
+        for param in req_param_dict.keys():
+            req_copy = {key: val if key is not param else None for (key, val) in req_param_dict.items()}
+            with pytest.raises(ValueError):
+                _service.update_ip(**req_copy)
+
+    def test_update_ip_value_error_with_retries(self):
+        # Enable retries and run test_update_ip_value_error.
+        _service.enable_retries()
+        self.test_update_ip_value_error()
+
+        # Disable retries and run test_update_ip_value_error.
+        _service.disable_retries()
+        self.test_update_ip_value_error()
+
+    @responses.activate
+    def test_update_ip_detach_pool(self):
+        """
+        test_update_ip_detach_pool()
+        Update IP with pool_id="" to detach it from a pool.
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/ips/testString')
+        mock_response = '{"ip": "ip", "region": "region", "pool_id": "", "pool_name": "", "destinations": ["destinations"], "updated_at": "2019-01-01T12:00:00.000Z"}'
+        responses.add(
+            responses.PATCH,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        ip = 'testString'
+        pool_id = ''
+
+        # Invoke method
+        response = _service.update_ip(
+            instance_id,
+            ip,
+            pool_id,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 200
+        # Validate body params
+        req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
+        assert req_body['pool_id'] == ''
+
+    def test_update_ip_detach_pool_with_retries(self):
+        # Enable retries and run test_update_ip_detach_pool.
+        _service.enable_retries()
+        self.test_update_ip_detach_pool()
+
+        # Disable retries and run test_update_ip_detach_pool.
+        _service.disable_retries()
+        self.test_update_ip_detach_pool()
+
+
+# endregion
+##############################################################################
+# End of Service: IPs
+##############################################################################
+
+##############################################################################
+# Start of Service: Pools
+##############################################################################
+# region
+
+
+class TestNewInstance:
+    """
+    Test Class for new_instance
+    """
+
+    def test_new_instance(self):
+        """
+        new_instance()
+        """
+        os.environ['TEST_SERVICE_AUTH_TYPE'] = 'noAuth'
+
+        service = EventNotificationsV1.new_instance(
+            service_name='TEST_SERVICE',
+        )
+
+        assert service is not None
+        assert isinstance(service, EventNotificationsV1)
+
+    def test_new_instance_without_authenticator(self):
+        """
+        new_instance_without_authenticator()
+        """
+        with pytest.raises(ValueError, match='authenticator must be provided'):
+            service = EventNotificationsV1.new_instance(
+                service_name='TEST_SERVICE_NOT_FOUND',
+            )
+
+
+class TestCreatePool:
+    """
+    Test Class for create_pool
+    """
+
+    @responses.activate
+    def test_create_pool_all_params(self):
+        """
+        create_pool()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/pools')
+        mock_response = '{"id": "id", "name": "name", "description": "description", "destinations": ["destinations"], "ips": ["ips"], "tags": ["tags"], "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
+        responses.add(
+            responses.POST,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=201,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        name = 'testString'
+        description = 'testString'
+        tags = ['testString']
+
+        # Invoke method
+        response = _service.create_pool(
+            instance_id,
+            name,
+            description=description,
+            tags=tags,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 201
+        # Validate body params
+        req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
+        assert req_body['name'] == 'testString'
+        assert req_body['description'] == 'testString'
+        assert req_body['tags'] == ['testString']
+
+    def test_create_pool_all_params_with_retries(self):
+        # Enable retries and run test_create_pool_all_params.
+        _service.enable_retries()
+        self.test_create_pool_all_params()
+
+        # Disable retries and run test_create_pool_all_params.
+        _service.disable_retries()
+        self.test_create_pool_all_params()
+
+    @responses.activate
+    def test_create_pool_value_error(self):
+        """
+        test_create_pool_value_error()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/pools')
+        mock_response = '{"id": "id", "name": "name", "description": "description", "destinations": ["destinations"], "ips": ["ips"], "tags": ["tags"], "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}'
+        responses.add(
+            responses.POST,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=201,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        name = 'testString'
+        description = 'testString'
+        tags = ['testString']
+
+        # Pass in all but one required param and check for a ValueError
+        req_param_dict = {
+            "instance_id": instance_id,
+            "name": name,
+        }
+        for param in req_param_dict.keys():
+            req_copy = {key: val if key is not param else None for (key, val) in req_param_dict.items()}
+            with pytest.raises(ValueError):
+                _service.create_pool(**req_copy)
+
+    def test_create_pool_value_error_with_retries(self):
+        # Enable retries and run test_create_pool_value_error.
+        _service.enable_retries()
+        self.test_create_pool_value_error()
+
+        # Disable retries and run test_create_pool_value_error.
+        _service.disable_retries()
+        self.test_create_pool_value_error()
+
+
+class TestListPools:
+    """
+    Test Class for list_pools
+    """
+
+    @responses.activate
+    def test_list_pools_all_params(self):
+        """
+        list_pools()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/pools')
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "pools": [{"id": "id", "name": "name", "description": "description", "destinations": ["destinations"], "ips": ["ips"], "tags": ["tags"], "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}]}'
+        responses.add(
+            responses.GET,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+
+        # Invoke method
+        response = _service.list_pools(
+            instance_id,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 200
+
+    def test_list_pools_all_params_with_retries(self):
+        # Enable retries and run test_list_pools_all_params.
+        _service.enable_retries()
+        self.test_list_pools_all_params()
+
+        # Disable retries and run test_list_pools_all_params.
+        _service.disable_retries()
+        self.test_list_pools_all_params()
+
+    @responses.activate
+    def test_list_pools_value_error(self):
+        """
+        test_list_pools_value_error()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/pools')
+        mock_response = '{"total_count": 11, "offset": 6, "limit": 5, "pools": [{"id": "id", "name": "name", "description": "description", "destinations": ["destinations"], "ips": ["ips"], "tags": ["tags"], "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}]}'
+        responses.add(
+            responses.GET,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+
+        # Pass in all but one required param and check for a ValueError
+        req_param_dict = {
+            "instance_id": instance_id,
+        }
+        for param in req_param_dict.keys():
+            req_copy = {key: val if key is not param else None for (key, val) in req_param_dict.items()}
+            with pytest.raises(ValueError):
+                _service.list_pools(**req_copy)
+
+    def test_list_pools_value_error_with_retries(self):
+        # Enable retries and run test_list_pools_value_error.
+        _service.enable_retries()
+        self.test_list_pools_value_error()
+
+        # Disable retries and run test_list_pools_value_error.
+        _service.disable_retries()
+        self.test_list_pools_value_error()
+
+
+class TestUpdatePool:
+    """
+    Test Class for update_pool
+    """
+
+    @responses.activate
+    def test_update_pool_all_params(self):
+        """
+        update_pool()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/pools/testString')
+        mock_response = '{"id": "id", "name": "name", "description": "description", "destinations": ["destinations"], "ips": ["ips"], "tags": ["tags"], "updated_at": "2019-01-01T12:00:00.000Z"}'
+        responses.add(
+            responses.PUT,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        pool_id = 'testString'
+        name = 'testString'
+        description = 'testString'
+        tags = ['testString']
+        ips = ['testString']
+
+        # Invoke method
+        response = _service.update_pool(
+            instance_id,
+            pool_id,
+            name=name,
+            description=description,
+            tags=tags,
+            ips=ips,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 200
+        # Validate body params
+        req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
+        assert req_body['name'] == 'testString'
+        assert req_body['description'] == 'testString'
+        assert req_body['tags'] == ['testString']
+        assert req_body['ips'] == ['testString']
+
+    def test_update_pool_all_params_with_retries(self):
+        # Enable retries and run test_update_pool_all_params.
+        _service.enable_retries()
+        self.test_update_pool_all_params()
+
+        # Disable retries and run test_update_pool_all_params.
+        _service.disable_retries()
+        self.test_update_pool_all_params()
+
+    @responses.activate
+    def test_update_pool_value_error(self):
+        """
+        test_update_pool_value_error()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/pools/testString')
+        mock_response = '{"id": "id", "name": "name", "description": "description", "destinations": ["destinations"], "ips": ["ips"], "tags": ["tags"], "updated_at": "2019-01-01T12:00:00.000Z"}'
+        responses.add(
+            responses.PUT,
+            url,
+            body=mock_response,
+            content_type='application/json',
+            status=200,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        pool_id = 'testString'
+        name = 'testString'
+        description = 'testString'
+        tags = ['testString']
+        ips = ['testString']
+
+        # Pass in all but one required param and check for a ValueError
+        req_param_dict = {
+            "instance_id": instance_id,
+            "pool_id": pool_id,
+        }
+        for param in req_param_dict.keys():
+            req_copy = {key: val if key is not param else None for (key, val) in req_param_dict.items()}
+            with pytest.raises(ValueError):
+                _service.update_pool(**req_copy)
+
+    def test_update_pool_value_error_with_retries(self):
+        # Enable retries and run test_update_pool_value_error.
+        _service.enable_retries()
+        self.test_update_pool_value_error()
+
+        # Disable retries and run test_update_pool_value_error.
+        _service.disable_retries()
+        self.test_update_pool_value_error()
+
+
+class TestDeletePool:
+    """
+    Test Class for delete_pool
+    """
+
+    @responses.activate
+    def test_delete_pool_all_params(self):
+        """
+        delete_pool()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/pools/testString')
+        responses.add(
+            responses.DELETE,
+            url,
+            status=204,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        pool_id = 'testString'
+
+        # Invoke method
+        response = _service.delete_pool(
+            instance_id,
+            pool_id,
+            headers={},
+        )
+
+        # Check for correct operation
+        assert len(responses.calls) == 1
+        assert response.status_code == 204
+
+    def test_delete_pool_all_params_with_retries(self):
+        # Enable retries and run test_delete_pool_all_params.
+        _service.enable_retries()
+        self.test_delete_pool_all_params()
+
+        # Disable retries and run test_delete_pool_all_params.
+        _service.disable_retries()
+        self.test_delete_pool_all_params()
+
+    @responses.activate
+    def test_delete_pool_value_error(self):
+        """
+        test_delete_pool_value_error()
+        """
+        # Set up mock
+        url = preprocess_url('/v1/instances/testString/pools/testString')
+        responses.add(
+            responses.DELETE,
+            url,
+            status=204,
+        )
+
+        # Set up parameter values
+        instance_id = 'testString'
+        pool_id = 'testString'
+
+        # Pass in all but one required param and check for a ValueError
+        req_param_dict = {
+            "instance_id": instance_id,
+            "pool_id": pool_id,
+        }
+        for param in req_param_dict.keys():
+            req_copy = {key: val if key is not param else None for (key, val) in req_param_dict.items()}
+            with pytest.raises(ValueError):
+                _service.delete_pool(**req_copy)
+
+    def test_delete_pool_value_error_with_retries(self):
+        # Enable retries and run test_delete_pool_value_error.
+        _service.enable_retries()
+        self.test_delete_pool_value_error()
+
+        # Disable retries and run test_delete_pool_value_error.
+        _service.disable_retries()
+        self.test_delete_pool_value_error()
+
+
+# endregion
+##############################################################################
+# End of Service: Pools
 ##############################################################################
 
 
@@ -8284,11 +9135,23 @@ class TestModel_Destination:
 
         # Construct dict forms of any model objects needed in order to build this model.
 
-        destination_config_one_of_model = {}  # DestinationConfigOneOfWebhookDestinationConfig
-        destination_config_one_of_model['url'] = 'https://cloud.ibm.com/nhwebhook/sendwebhook'
-        destination_config_one_of_model['verb'] = 'post'
-        destination_config_one_of_model['custom_headers'] = {'key1': 'testString'}
-        destination_config_one_of_model['sensitive_headers'] = ['authorization']
+        dkim_attributes_model = {}  # DKIMAttributes
+        dkim_attributes_model['public_key'] = (
+            'v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn39LWEvZq4rtKju6jQQMf7Z2S3fkrNZ7++IAckj4okttAS1+MqzyQk+qoxz6UbQVqt8nIwttBG6xQF72YX5TWqAYv0onbbMk6Gog1Pqg9XbXtXDrBEUny/OfSM7rSz0P5IADDibpZKj7ziCx7Jp0pco0sxLmPGgkfbvwG+NOcGu/V1WBaJ01j7EDuQ91JbobeXbCA4jPuk524UwLqczB5EOZozhdFX8oaIiLEY1FCFArhdssxrNvhf/fPCqoedGhC+8IYoOKYmWzMJpKFymHUELydSbqW16OEyuT8pGFgN9U2daAKbMwLqbqatWnaAVAzo9+wW2IB13zjQNmPiPHpwIDAQAB'
+        )
+        dkim_attributes_model['selector'] = '8c2d5ff4-d1c6-404b-92e7-028cd492ca09'
+        dkim_attributes_model['verification'] = 'SUCCESSFUL'
+
+        spf_attributes_model = {}  # SPFAttributes
+        spf_attributes_model['txt_name'] = 'mailz.event-notifications.test.cloud.ibm.com'
+        spf_attributes_model['txt_value'] = 'v=spf1 include:mail.event-notifications.test.cloud.ibm.com -all'
+        spf_attributes_model['verification'] = 'SUCCESSFUL'
+
+        destination_config_one_of_model = {}  # DestinationConfigOneOfCustomDomainEmailDestinationConfig
+        destination_config_one_of_model['domain'] = 'mailz.event-notifications.test.cloud.ibm.com'
+        destination_config_one_of_model['domain_id'] = 'testString'
+        destination_config_one_of_model['dkim'] = dkim_attributes_model
+        destination_config_one_of_model['spf'] = spf_attributes_model
 
         destination_config_model = {}  # DestinationConfig
         destination_config_model['params'] = destination_config_one_of_model
@@ -8301,6 +9164,8 @@ class TestModel_Destination:
         destination_model_json['type'] = 'webhook'
         destination_model_json['collect_failed_events'] = False
         destination_model_json['config'] = destination_config_model
+        destination_model_json['domain_id'] = 'testString'
+        destination_model_json['pool_id'] = 'testString'
         destination_model_json['created_at'] = '2019-01-01T12:00:00Z'
         destination_model_json['updated_at'] = '2019-01-01T12:00:00Z'
         destination_model_json['subscription_count'] = 0
@@ -8490,9 +9355,6 @@ class TestModel_DestinationResponse:
         destination_response_model_json['collect_failed_events'] = False
         destination_response_model_json['config'] = destination_config_model
         destination_response_model_json['created_at'] = '2019-01-01T12:00:00Z'
-        destination_response_model_json['updated_at'] = '2019-01-01T12:00:00Z'
-        destination_response_model_json['subscription_count'] = 0
-        destination_response_model_json['subscription_names'] = ['testString']
 
         # Construct a model instance of DestinationResponse by calling from_dict on the json representation
         destination_response_model = DestinationResponse.from_dict(destination_response_model_json)
@@ -8631,8 +9493,12 @@ class TestModel_DomainResponse:
         # Construct dict forms of any model objects needed in order to build this model.
 
         domain_config_model = {}  # DomainConfig
-        domain_config_model['txt_name'] = '03593b0f-c8ac-45d4-a30d-2ce99960979d._domainkey.example.cloud.ibm.com'
-        domain_config_model['txt_value'] = 'v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...'
+        domain_config_model['txt_name'] = (
+            '8c2d5ff4-d1c6-404b-92e7-028cd492ca09._domainkey.mailz.event-notifications.test.cloud.ibm.com'
+        )
+        domain_config_model['txt_value'] = (
+            'v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn39LWEvZq4rtKju6jQQMf7Z2S3fkrNZ7++IAckj4okttAS1+MqzyQk+qoxz6UbQVqt8nIwttBG6xQF72YX5TWqAYv0onbbMk6Gog1Pqg9XbXtXDrBEUny/OfSM7rSz0P5IADDibpZKj7ziCx7Jp0pco0sxLmPGgkfbvwG+NOcGu/V1WBaJ01j7EDuQ91JbobeXbCA4jPuk524UwLqczB5EOZozhdFX8oaIiLEY1FCFArhdssxrNvhf/fPCqoedGhC+8IYoOKYmWzMJpKFymHUELydSbqW16OEyuT8pGFgN9U2daAKbMwLqbqatWnaAVAzo9+wW2IB13zjQNmPiPHpwIDAQAB'
+        )
 
         # Construct a json representation of a DomainResponse model
         domain_response_model_json = {}
@@ -8643,6 +9509,13 @@ class TestModel_DomainResponse:
         domain_response_model_json['dkim_verification'] = 'testString'
         domain_response_model_json['spf_config'] = domain_config_model
         domain_response_model_json['spf_verification'] = 'testString'
+        domain_response_model_json['cname_dkim_config'] = domain_config_model
+        domain_response_model_json['cname_dkim_verification'] = 'testString'
+        domain_response_model_json['cname_spf_config'] = domain_config_model
+        domain_response_model_json['cname_spf_verification'] = 'testString'
+        domain_response_model_json['return_path'] = 'testString'
+        domain_response_model_json['instance_id'] = 'testString'
+        domain_response_model_json['pool_id'] = 'testString'
         domain_response_model_json['en_auth_verification'] = True
         domain_response_model_json['created_at'] = '2019-01-01T12:00:00Z'
         domain_response_model_json['updated_at'] = '2019-01-01T12:00:00Z'
@@ -9134,6 +10007,119 @@ class TestModel_Histrogram:
         # Convert model instance back to dict and verify no loss of data
         histrogram_model_json2 = histrogram_model.to_dict()
         assert histrogram_model_json2 == histrogram_model_json
+
+
+class TestModel_IPList:
+    """
+    Test Class for IPList
+    """
+
+    def test_ip_list_serialization(self):
+        """
+        Test serialization/deserialization for IPList
+        """
+
+        # Construct dict forms of any model objects needed in order to build this model.
+
+        ip_list_item_model = {}  # IPListItem
+        ip_list_item_model['ip'] = '169.45.12.79'
+        ip_list_item_model['region'] = 'eu-gb'
+        ip_list_item_model['pool_id'] = '4998598b-32a1-4dcf-bbda-e04e74ed26da'
+        ip_list_item_model['pool_name'] = 'pool-test'
+        ip_list_item_model['destinations'] = ['smtp', 'Custom Domain Email Destination']
+        ip_list_item_model['created_at'] = '2026-12-14T04:55:32.205000Z'
+
+        # Construct a json representation of a IPList model
+        ip_list_model_json = {}
+        ip_list_model_json['total_count'] = 38
+        ip_list_model_json['offset'] = 38
+        ip_list_model_json['limit'] = 38
+        ip_list_model_json['ips'] = [ip_list_item_model]
+
+        # Construct a model instance of IPList by calling from_dict on the json representation
+        ip_list_model = IPList.from_dict(ip_list_model_json)
+        assert ip_list_model != False
+
+        # Construct a model instance of IPList by calling from_dict on the json representation
+        ip_list_model_dict = IPList.from_dict(ip_list_model_json).__dict__
+        ip_list_model2 = IPList(**ip_list_model_dict)
+
+        # Verify the model instances are equivalent
+        assert ip_list_model == ip_list_model2
+
+        # Convert model instance back to dict and verify no loss of data
+        ip_list_model_json2 = ip_list_model.to_dict()
+        assert ip_list_model_json2 == ip_list_model_json
+
+
+class TestModel_IPListItem:
+    """
+    Test Class for IPListItem
+    """
+
+    def test_ip_list_item_serialization(self):
+        """
+        Test serialization/deserialization for IPListItem
+        """
+
+        # Construct a json representation of a IPListItem model
+        ip_list_item_model_json = {}
+        ip_list_item_model_json['ip'] = 'testString'
+        ip_list_item_model_json['region'] = 'testString'
+        ip_list_item_model_json['pool_id'] = 'testString'
+        ip_list_item_model_json['pool_name'] = 'testString'
+        ip_list_item_model_json['destinations'] = ['testString']
+        ip_list_item_model_json['created_at'] = '2019-01-01T12:00:00Z'
+
+        # Construct a model instance of IPListItem by calling from_dict on the json representation
+        ip_list_item_model = IPListItem.from_dict(ip_list_item_model_json)
+        assert ip_list_item_model != False
+
+        # Construct a model instance of IPListItem by calling from_dict on the json representation
+        ip_list_item_model_dict = IPListItem.from_dict(ip_list_item_model_json).__dict__
+        ip_list_item_model2 = IPListItem(**ip_list_item_model_dict)
+
+        # Verify the model instances are equivalent
+        assert ip_list_item_model == ip_list_item_model2
+
+        # Convert model instance back to dict and verify no loss of data
+        ip_list_item_model_json2 = ip_list_item_model.to_dict()
+        assert ip_list_item_model_json2 == ip_list_item_model_json
+
+
+class TestModel_IPResponse:
+    """
+    Test Class for IPResponse
+    """
+
+    def test_ip_response_serialization(self):
+        """
+        Test serialization/deserialization for IPResponse
+        """
+
+        # Construct a json representation of a IPResponse model
+        ip_response_model_json = {}
+        ip_response_model_json['ip'] = 'testString'
+        ip_response_model_json['region'] = 'testString'
+        ip_response_model_json['pool_id'] = 'testString'
+        ip_response_model_json['pool_name'] = 'testString'
+        ip_response_model_json['destinations'] = ['testString']
+        ip_response_model_json['updated_at'] = '2019-01-01T12:00:00Z'
+
+        # Construct a model instance of IPResponse by calling from_dict on the json representation
+        ip_response_model = IPResponse.from_dict(ip_response_model_json)
+        assert ip_response_model != False
+
+        # Construct a model instance of IPResponse by calling from_dict on the json representation
+        ip_response_model_dict = IPResponse.from_dict(ip_response_model_json).__dict__
+        ip_response_model2 = IPResponse(**ip_response_model_dict)
+
+        # Verify the model instances are equivalent
+        assert ip_response_model == ip_response_model2
+
+        # Convert model instance back to dict and verify no loss of data
+        ip_response_model_json2 = ip_response_model.to_dict()
+        assert ip_response_model_json2 == ip_response_model_json
 
 
 class TestModel_IntegrationCreateMetadata:
@@ -9780,6 +10766,124 @@ class TestModel_PageHrefResponse:
         assert page_href_response_model_json2 == page_href_response_model_json
 
 
+class TestModel_PoolList:
+    """
+    Test Class for PoolList
+    """
+
+    def test_pool_list_serialization(self):
+        """
+        Test serialization/deserialization for PoolList
+        """
+
+        # Construct dict forms of any model objects needed in order to build this model.
+
+        pool_response_model = {}  # PoolResponse
+        pool_response_model['id'] = '4998598b-32a1-4dcf-bbda-e04e74ed26da'
+        pool_response_model['name'] = 'pool-test'
+        pool_response_model['description'] = 'testString'
+        pool_response_model['destinations'] = ['smtp', 'Custom Domain Email Destination']
+        pool_response_model['ips'] = ['169.45.12.79']
+        pool_response_model['tags'] = ['testString']
+        pool_response_model['created_at'] = '2026-12-14T04:55:57.291000Z'
+        pool_response_model['updated_at'] = '2026-12-14T04:55:57.291000Z'
+
+        # Construct a json representation of a PoolList model
+        pool_list_model_json = {}
+        pool_list_model_json['total_count'] = 38
+        pool_list_model_json['offset'] = 38
+        pool_list_model_json['limit'] = 38
+        pool_list_model_json['pools'] = [pool_response_model]
+
+        # Construct a model instance of PoolList by calling from_dict on the json representation
+        pool_list_model = PoolList.from_dict(pool_list_model_json)
+        assert pool_list_model != False
+
+        # Construct a model instance of PoolList by calling from_dict on the json representation
+        pool_list_model_dict = PoolList.from_dict(pool_list_model_json).__dict__
+        pool_list_model2 = PoolList(**pool_list_model_dict)
+
+        # Verify the model instances are equivalent
+        assert pool_list_model == pool_list_model2
+
+        # Convert model instance back to dict and verify no loss of data
+        pool_list_model_json2 = pool_list_model.to_dict()
+        assert pool_list_model_json2 == pool_list_model_json
+
+
+class TestModel_PoolResponse:
+    """
+    Test Class for PoolResponse
+    """
+
+    def test_pool_response_serialization(self):
+        """
+        Test serialization/deserialization for PoolResponse
+        """
+
+        # Construct a json representation of a PoolResponse model
+        pool_response_model_json = {}
+        pool_response_model_json['id'] = 'testString'
+        pool_response_model_json['name'] = 'testString'
+        pool_response_model_json['description'] = 'testString'
+        pool_response_model_json['destinations'] = ['testString']
+        pool_response_model_json['ips'] = ['testString']
+        pool_response_model_json['tags'] = ['testString']
+        pool_response_model_json['created_at'] = '2019-01-01T12:00:00Z'
+        pool_response_model_json['updated_at'] = '2019-01-01T12:00:00Z'
+
+        # Construct a model instance of PoolResponse by calling from_dict on the json representation
+        pool_response_model = PoolResponse.from_dict(pool_response_model_json)
+        assert pool_response_model != False
+
+        # Construct a model instance of PoolResponse by calling from_dict on the json representation
+        pool_response_model_dict = PoolResponse.from_dict(pool_response_model_json).__dict__
+        pool_response_model2 = PoolResponse(**pool_response_model_dict)
+
+        # Verify the model instances are equivalent
+        assert pool_response_model == pool_response_model2
+
+        # Convert model instance back to dict and verify no loss of data
+        pool_response_model_json2 = pool_response_model.to_dict()
+        assert pool_response_model_json2 == pool_response_model_json
+
+
+class TestModel_PoolUpdateResponse:
+    """
+    Test Class for PoolUpdateResponse
+    """
+
+    def test_pool_update_response_serialization(self):
+        """
+        Test serialization/deserialization for PoolUpdateResponse
+        """
+
+        # Construct a json representation of a PoolUpdateResponse model
+        pool_update_response_model_json = {}
+        pool_update_response_model_json['id'] = 'testString'
+        pool_update_response_model_json['name'] = 'testString'
+        pool_update_response_model_json['description'] = 'testString'
+        pool_update_response_model_json['destinations'] = ['testString']
+        pool_update_response_model_json['ips'] = ['testString']
+        pool_update_response_model_json['tags'] = ['testString']
+        pool_update_response_model_json['updated_at'] = '2019-01-01T12:00:00Z'
+
+        # Construct a model instance of PoolUpdateResponse by calling from_dict on the json representation
+        pool_update_response_model = PoolUpdateResponse.from_dict(pool_update_response_model_json)
+        assert pool_update_response_model != False
+
+        # Construct a model instance of PoolUpdateResponse by calling from_dict on the json representation
+        pool_update_response_model_dict = PoolUpdateResponse.from_dict(pool_update_response_model_json).__dict__
+        pool_update_response_model2 = PoolUpdateResponse(**pool_update_response_model_dict)
+
+        # Verify the model instances are equivalent
+        assert pool_update_response_model == pool_update_response_model2
+
+        # Convert model instance back to dict and verify no loss of data
+        pool_update_response_model_json2 = pool_update_response_model.to_dict()
+        assert pool_update_response_model_json2 == pool_update_response_model_json
+
+
 class TestModel_PredefinedTemplate:
     """
     Test Class for PredefinedTemplate
@@ -10172,20 +11276,20 @@ class TestModel_SMTPConfiguration:
 
         smtpdkim_attributes_model = {}  # SMTPDKIMAttributes
         smtpdkim_attributes_model['txt_name'] = (
-            '35ef4bc3-a7a6-48e9-882a-6fd70c162ec2._domainkey.abc.event-notifications.test.cloud.ibm.com'
+            '8c2d5ff4-d1c6-404b-92e7-028cd492ca09._domainkey.mailz.event-notifications.test.cloud.ibm.com'
         )
         smtpdkim_attributes_model['txt_value'] = (
-            'v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuzCOM3TfCHGzZ6myd5DIQPjahLjkbK15aiq7ElDhqHQwNq/5EnPutNptFg7LurV2o9Tl9GSrPFC9GGJn8+5wtJRoeHfSm//dPXB9dpQb4rRjono8obaAbc2A6tVBXdFf814tw04ZDw6JzCmn3RvVmAy5+mwQ+SL6oqbU62CMv6eLtF26MEagbUZKmp5mpru0natkV/mwPk/vudJ8eVoOyjTfwRws9dLc3JaTdT77wSkyKqW64nYePO4j8kVHXj2bQTm4M+GJL2bzc8RwPKPvdy/FiK4Op2qzbzHNGL/V9Fj9xhYE4p1sopLJtZaTvkbZqbvB1KZJ1YqByHl4zcL/uQIDAQAB'
+            'v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn39LWEvZq4rtKju6jQQMf7Z2S3fkrNZ7++IAckj4okttAS1+MqzyQk+qoxz6UbQVqt8nIwttBG6xQF72YX5TWqAYv0onbbMk6Gog1Pqg9XbXtXDrBEUny/OfSM7rSz0P5IADDibpZKj7ziCx7Jp0pco0sxLmPGgkfbvwG+NOcGu/V1WBaJ01j7EDuQ91JbobeXbCA4jPuk524UwLqczB5EOZozhdFX8oaIiLEY1FCFArhdssxrNvhf/fPCqoedGhC+8IYoOKYmWzMJpKFymHUELydSbqW16OEyuT8pGFgN9U2daAKbMwLqbqatWnaAVAzo9+wW2IB13zjQNmPiPHpwIDAQAB'
         )
-        smtpdkim_attributes_model['verification'] = 'PENDING'
+        smtpdkim_attributes_model['verification'] = 'SUCCESSFUL'
 
         en_auth_attributes_model = {}  # ENAuthAttributes
         en_auth_attributes_model['verification'] = 'SUCCESSFUL'
 
         spf_attributes_model = {}  # SPFAttributes
-        spf_attributes_model['txt_name'] = 'maily.event-notifications.test.cloud.ibm.com'
+        spf_attributes_model['txt_name'] = 'mailz.event-notifications.test.cloud.ibm.com'
         spf_attributes_model['txt_value'] = 'v=spf1 include:mail.event-notifications.test.cloud.ibm.com -all'
-        spf_attributes_model['verification'] = 'PENDING'
+        spf_attributes_model['verification'] = 'SUCCESSFUL'
 
         smtp_config_model = {}  # SMTPConfig
         smtp_config_model['dkim'] = smtpdkim_attributes_model
@@ -10200,6 +11304,7 @@ class TestModel_SMTPConfiguration:
         smtp_configuration_model_json['domain'] = 'testString'
         smtp_configuration_model_json['domain_id'] = 'testString'
         smtp_configuration_model_json['config'] = smtp_config_model
+        smtp_configuration_model_json['pool_id'] = 'testString'
         smtp_configuration_model_json['updated_at'] = '2019-01-01T12:00:00Z'
 
         # Construct a model instance of SMTPConfiguration by calling from_dict on the json representation
@@ -10259,6 +11364,7 @@ class TestModel_SMTPConfigurationsList:
         smtp_configuration_model['domain'] = 'test.event-notifications.test.cloud.ibm.com'
         smtp_configuration_model['domain_id'] = 'testString'
         smtp_configuration_model['config'] = smtp_config_model
+        smtp_configuration_model['pool_id'] = 'testString'
         smtp_configuration_model['updated_at'] = '2024-04-16T20:04:40.055000Z'
 
         page_href_response_model = {}  # PageHrefResponse
