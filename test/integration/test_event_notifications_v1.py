@@ -132,6 +132,10 @@ app_config_template_body = ""
 app_config_template_id = ""
 destination_id_sandbox = ""
 domain_id = ""
+pool_id = ""
+ip_address = ""
+ip_address2 = ""
+ip_address3 = ""
 
 
 class TestEventNotificationsV1:
@@ -4201,6 +4205,175 @@ class TestEventNotificationsV1:
         assert metrics_reports.metrics is not None
 
     @needscredentials
+    def test_create_pool(self):
+
+        global pool_id
+        name = "Pool name"
+
+        create_pool_response = self.event_notifications_service.create_pool(instance_id, name=name)
+
+        assert create_pool_response.get_status_code() == 201
+        pool_result = create_pool_response.get_result()
+        assert pool_result is not None
+
+        pool_obj = PoolResponse.from_dict(pool_result)
+        assert pool_obj is not None
+        assert pool_obj.id is not None
+        assert pool_obj.name == name
+
+        pool_id = pool_obj.id
+
+    @needscredentials
+    def test_list_pools(self):
+
+        list_pools_response = self.event_notifications_service.list_pools(instance_id)
+
+        assert list_pools_response.get_status_code() == 200
+        pools_result = list_pools_response.get_result()
+        assert pools_result is not None
+
+        pool_list = PoolList.from_dict(pools_result)
+        assert pool_list is not None
+        assert pool_list.pools is not None
+
+    @needscredentials
+    def test_create_ips(self):
+
+        global ip_address
+        create_ips_response = self.event_notifications_service.create_ips(instance_id, count=1, pool_id=pool_id)
+
+        assert create_ips_response.get_status_code() == 201
+        ips_result = create_ips_response.get_result()
+        assert ips_result is not None
+
+        ip_list = IPList.from_dict(ips_result)
+        assert ip_list is not None
+        assert ip_list.ips is not None
+        assert len(ip_list.ips) > 0
+
+        ip_address = ip_list.ips[0].ip
+
+    @needscredentials
+    def test_create_ips_with_pool_id_2(self):
+
+        global ip_address2
+        create_ips_response = self.event_notifications_service.create_ips(instance_id, count=1, pool_id=pool_id)
+
+        assert create_ips_response.get_status_code() == 201
+        ips_result = create_ips_response.get_result()
+        assert ips_result is not None
+
+        ip_list = IPList.from_dict(ips_result)
+        assert ip_list is not None
+        assert ip_list.ips is not None
+        assert len(ip_list.ips) > 0
+        assert ip_list.ips[0].pool_id == pool_id
+
+        ip_address2 = ip_list.ips[0].ip
+
+    @needscredentials
+    def test_create_ips_with_pool_id_3(self):
+
+        global ip_address3
+        create_ips_response = self.event_notifications_service.create_ips(instance_id, count=1, pool_id=pool_id)
+
+        assert create_ips_response.get_status_code() == 201
+        ips_result = create_ips_response.get_result()
+        assert ips_result is not None
+
+        ip_list = IPList.from_dict(ips_result)
+        assert ip_list is not None
+        assert ip_list.ips is not None
+        assert len(ip_list.ips) > 0
+        assert ip_list.ips[0].pool_id == pool_id
+
+        ip_address3 = ip_list.ips[0].ip
+
+    @needscredentials
+    def test_list_ips(self):
+
+        list_ips_response = self.event_notifications_service.list_ips(instance_id)
+
+        assert list_ips_response.get_status_code() == 200
+        ips_result = list_ips_response.get_result()
+        assert ips_result is not None
+
+        ip_list = IPList.from_dict(ips_result)
+        assert ip_list is not None
+        assert ip_list.ips is not None
+
+    @needscredentials
+    def test_update_ip(self):
+
+        update_ip_response = self.event_notifications_service.update_ip(
+            instance_id,
+            ip=ip_address,
+            pool_id=pool_id,
+        )
+
+        assert update_ip_response.get_status_code() == 200
+        ip_result = update_ip_response.get_result()
+        assert ip_result is not None
+
+        ip_obj = IPResponse.from_dict(ip_result)
+        assert ip_obj is not None
+        assert ip_obj.ip == ip_address
+        assert ip_obj.pool_id == pool_id
+
+    @needscredentials
+    def test_update_ip_detach_pool(self):
+
+        update_ip_response = self.event_notifications_service.update_ip(
+            instance_id,
+            ip=ip_address,
+            pool_id="",
+        )
+
+        assert update_ip_response.get_status_code() == 200
+        ip_result = update_ip_response.get_result()
+        assert ip_result is not None
+
+        ip_obj = IPResponse.from_dict(ip_result)
+        assert ip_obj is not None
+        assert ip_obj.ip == ip_address
+        assert ip_obj.pool_id == ""
+
+    @needscredentials
+    def test_update_pool(self):
+
+        update_pool_response = self.event_notifications_service.update_pool(
+            instance_id,
+            pool_id=pool_id,
+            ips=[ip_address],
+        )
+
+        assert update_pool_response.get_status_code() == 200
+        pool_result = update_pool_response.get_result()
+        assert pool_result is not None
+
+        pool_obj = PoolUpdateResponse.from_dict(pool_result)
+        assert pool_obj is not None
+        assert pool_obj.id == pool_id
+
+    @needscredentials
+    def test_update_destination_with_pool_id(self):
+
+        update_destination_response = self.event_notifications_service.update_destination(
+            instance_id,
+            id=destination_id16,
+            pool_id=pool_id,
+        )
+
+        assert update_destination_response.get_status_code() == 200
+        destination_response = update_destination_response.get_result()
+        assert destination_response is not None
+
+        destination_obj = Destination.from_dict(destination_response)
+        assert destination_obj is not None
+        assert destination_obj.id == destination_id16
+        assert destination_obj.pool_id == pool_id
+
+    @needscredentials
     def test_create_domain(self):
 
         global domain_id
@@ -4272,6 +4445,7 @@ class TestEventNotificationsV1:
             instance_id,
             id=domain_id,
             description=description,
+            pool_id=pool_id,
         )
 
         assert update_domain_response.get_status_code() == 200
@@ -4282,6 +4456,7 @@ class TestEventNotificationsV1:
         assert domain_obj is not None
         assert domain_obj.id == domain_id
         assert domain_obj.description == description
+        assert domain_obj.pool_id == pool_id
 
     @needscredentials
     def test_verify_domain(self):
@@ -4487,6 +4662,7 @@ class TestEventNotificationsV1:
             id=smtp_config_id,
             name=name,
             description=description,
+            pool_id=pool_id,
         )
 
         assert update_smtp_config_response.get_status_code() == 200
@@ -4572,6 +4748,11 @@ class TestEventNotificationsV1:
         ]:
             delete_domain_response = self.event_notifications_service.delete_domain(instance_id, id=id)
         assert delete_domain_response.get_status_code() == 204
+
+    @needscredentials
+    def test_delete_pool(self):
+        delete_pool_response = self.event_notifications_service.delete_pool(instance_id, pool_id=pool_id)
+        assert delete_pool_response.get_status_code() == 204
 
     @needscredentials
     def test_delete_subscription(self):

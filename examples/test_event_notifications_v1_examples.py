@@ -133,6 +133,8 @@ app_config_template_body = ""
 app_config_template_id = ""
 smtp_user_to_clone = ""
 domain_id = ""
+pool_id = ""
+ip_address = ""
 
 
 ##############################################################################
@@ -2990,6 +2992,123 @@ class TestEventNotificationsV1Examples:
             pytest.fail(str(e))
 
     @needscredentials
+    def test_create_pool_example(self):
+        try:
+            print("\ncreate_pool() result:")
+            # begin-create_pool
+            global pool_id
+            name = "Pool name"
+
+            create_pool_response = self.event_notifications_service.create_pool(instance_id, name=name)
+
+            pool_result = create_pool_response.get_result()
+            print(json.dumps(pool_result, indent=2))
+            pool_obj = PoolResponse.from_dict(pool_result)
+            pool_id = pool_obj.id
+            # end-create_pool
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_list_pools_example(self):
+        try:
+            print("\nlist_pools() result:")
+            # begin-list_pools
+            list_pools_response = self.event_notifications_service.list_pools(instance_id)
+
+            pools_result = list_pools_response.get_result()
+            print(json.dumps(pools_result, indent=2))
+            # end-list_pools
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_create_ips_example(self):
+        try:
+            print("\ncreate_ips() result:")
+            # begin-create_ips
+            global ip_address
+            create_ips_response = self.event_notifications_service.create_ips(instance_id, count=1, pool_id=pool_id)
+
+            ips_result = create_ips_response.get_result()
+            print(json.dumps(ips_result, indent=2))
+            ip_list = IPList.from_dict(ips_result)
+            ip_address = ip_list.ips[0].ip
+            # end-create_ips
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_list_ips_example(self):
+        try:
+            print("\nlist_ips() result:")
+            # begin-list_ips
+            list_ips_response = self.event_notifications_service.list_ips(instance_id)
+
+            ips_result = list_ips_response.get_result()
+            print(json.dumps(ips_result, indent=2))
+            # end-list_ips
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_update_ip_example(self):
+        try:
+            print("\nupdate_ip() result:")
+            # begin-update_ip
+            update_ip_response = self.event_notifications_service.update_ip(
+                instance_id,
+                ip=ip_address,
+                pool_id=pool_id,
+            )
+
+            ip_result = update_ip_response.get_result()
+            print(json.dumps(ip_result, indent=2))
+            # end-update_ip
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_update_pool_example(self):
+        try:
+            print("\nupdate_pool() result:")
+            # begin-update_pool
+            update_pool_response = self.event_notifications_service.update_pool(
+                instance_id,
+                pool_id=pool_id,
+                ips=[ip_address],
+            )
+
+            pool_result = update_pool_response.get_result()
+            print(json.dumps(pool_result, indent=2))
+            # end-update_pool
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_update_destination_with_pool_id_example(self):
+        try:
+            print("\nupdate_destination() with pool_id result:")
+            # begin-update_destination_with_pool_id
+            destination = self.event_notifications_service.update_destination(
+                instance_id,
+                id=destination_id16,
+                pool_id=pool_id,
+            ).get_result()
+
+            print(json.dumps(destination, indent=2))
+            # end-update_destination_with_pool_id
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
     def test_create_domain_example(self):
         try:
             print("\ncreate_domain() result:")
@@ -3058,6 +3177,7 @@ class TestEventNotificationsV1Examples:
                 instance_id,
                 id=domain_id,
                 description=description,
+                pool_id=pool_id,
             )
 
             update_domain_result = update_domain_response.get_result()
@@ -3259,6 +3379,7 @@ class TestEventNotificationsV1Examples:
                 id=smtp_config_id,
                 name=name,
                 description=description,
+                pool_id=pool_id,
             )
 
             update_smtp_config_response = update_smtp_config_response.get_result()
@@ -3368,6 +3489,19 @@ class TestEventNotificationsV1Examples:
 
             print(json.dumps(delete_domain_response, indent=2))
             # end-delete_domain
+
+        except ApiException as e:
+            pytest.fail(str(e))
+
+    @needscredentials
+    def test_delete_pool_example(self):
+        try:
+            print("\n test_delete_pool_example() result:")
+            # begin-delete_pool
+            delete_pool_response = self.event_notifications_service.delete_pool(instance_id, pool_id=pool_id)
+
+            print(json.dumps(delete_pool_response, indent=2))
+            # end-delete_pool
 
         except ApiException as e:
             pytest.fail(str(e))

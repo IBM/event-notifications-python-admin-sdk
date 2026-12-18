@@ -1,4 +1,4 @@
-# IBM Cloud Event Notifications Python Admin SDK 0.26.0
+# IBM Cloud Event Notifications Python Admin SDK 0.27.0
 
 Python client library to interact with various [IBM Cloud Event Notifications APIs](https://cloud.ibm.com/apidocs?category=event-notifications).
 
@@ -42,13 +42,13 @@ The IBM Cloud Event Notifications Python SDK allows developers to programmatical
 To install, use pip or easy_install:
 
 ```bash
-pip install --upgrade "ibm_eventnotifications>=0.26.0"
+pip install --upgrade "ibm_eventnotifications>=0.27.0"
 ```
 
 or
 
 ```bash
-easy_install --upgrade "ibm_eventnotifications>=0.26.0"
+easy_install --upgrade "ibm_eventnotifications>=0.27.0"
 ```
 
 ## Initialize SDK
@@ -141,6 +141,22 @@ SDK Methods to consume
   - [List Integrations](#list-integrations)
   - [Get Integrations](#get-integration)
   - [Update Integration](#update-integration)
+- [Domains](#domains)
+  - [Create Domain](#create-domain)
+  - [List Domains](#list-domains)
+  - [Get Domain](#get-domain)
+  - [Update Domain](#update-domain)
+  - [Verify Domain](#verify-domain)
+  - [Delete Domain](#delete-domain)
+- [Pools](#pools)
+  - [Create Pool](#create-pool)
+  - [List Pools](#list-pools)
+  - [Update Pool](#update-pool)
+  - [Delete Pool](#delete-pool)
+- [IPs](#ips)
+  - [Create IPs](#create-ips)
+  - [List IPs](#list-ips)
+  - [Update IP](#update-ip)
 - [SMTP Configurations](#SMTPConfigurations)
   - [Create SMTP Configuration](#create-smtp-configuration)
   - [Create SMTP User](#create-smtp-user)
@@ -417,12 +433,15 @@ destination = event_notifications_service.update_destination(
     id=<destination-id>,   # Event notifications service instance Destination ID
     name=<destination-update-name>,
     description=<destination-update-description>,
-    config=destination_config_model
+    config=destination_config_model,
+    pool_id=<pool-id>   # optional, ID of the IP pool to attach
 ).get_result()
 
 print(json.dumps(destination, indent=2))
 
 ```
+
+**Note:** `pool_id` can be attached only to a custom email destination (`smtp_custom`).
 
 ### Delete Destination
 
@@ -1073,7 +1092,8 @@ get_domain_result = get_domain_response.get_result()
 update_domain_response = self.event_notifications_service.update_domain(
     instance_id=<instance-id>,
     id=<domain-id>,
-    description=<domain-description>
+    description=<domain-description>,
+    pool_id=<pool-id>  # optional, ID of the IP pool to assign
 )
 
 update_domain_result = update_domain_response.get_result()
@@ -1103,6 +1123,102 @@ delete_domain_response = self.event_notifications_service.delete_domain(
 )
 
 print(json.dumps(delete_domain_response, indent=2))
+
+```
+
+## Pools
+
+### Create Pool
+
+```py
+
+create_pool_response = self.event_notifications_service.create_pool(
+    instance_id=<instance-id>,
+    name=<pool-name>
+)
+
+pool_result = create_pool_response.get_result()
+
+```
+
+### List Pools
+
+```py
+
+list_pools_response = self.event_notifications_service.list_pools(
+    instance_id=<instance-id>
+)
+
+pools_result = list_pools_response.get_result()
+
+```
+
+### Update Pool
+
+```py
+
+update_pool_response = self.event_notifications_service.update_pool(
+    instance_id=<instance-id>,
+    pool_id=<pool-id>,
+    ips=[<ip-address>]
+)
+
+pool_result = update_pool_response.get_result()
+
+```
+
+### Delete Pool
+
+```py
+
+delete_pool_response = self.event_notifications_service.delete_pool(
+    instance_id=<instance-id>,
+    pool_id=<pool-id>
+)
+
+print(json.dumps(delete_pool_response, indent=2))
+
+```
+
+## IPs
+
+### Create IPs
+
+```py
+
+create_ips_response = self.event_notifications_service.create_ips(
+    instance_id=<instance-id>,
+    count=<count>,
+    pool_id=<pool-id>
+)
+
+ips_result = create_ips_response.get_result()
+
+```
+
+### List IPs
+
+```py
+
+list_ips_response = self.event_notifications_service.list_ips(
+    instance_id=<instance-id>
+)
+
+ips_result = list_ips_response.get_result()
+
+```
+
+### Update IP
+
+```py
+
+update_ip_response = self.event_notifications_service.update_ip(
+    instance_id=<instance-id>,
+    ip=<ip-address>,
+    pool_id=<pool-id>
+)
+
+ip_result = update_ip_response.get_result()
 
 ```
 
@@ -1248,6 +1364,7 @@ update_smtp_config_response = self.event_notifications_service.update_smtp_confi
     id=<smtp_config_id>,
     name=<smtp-name>,
     description=<smtp-description>,
+    pool_id=<pool-id>,  # optional, ID of the IP pool to assign
 )
 
 update_smtp_config_response = update_smtp_config_response.get_result()
